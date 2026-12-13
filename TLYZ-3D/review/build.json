@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "building_groups": 10,
+    "origin": "正门中心推定，校内轴线按公开照片及数据推断",
+    "roads": 9,
+    "road_area_m2": 3670.42,
+    "green_areas": 4,
+    "trees": 311,
+    "palms": 3,
+    "tree_locations": "影像分区内程序化示意"
+  },
+  "files": [
+    {
+      "file": "white.glb",
+      "bytes": 5475840,
+      "unique_triangles": 2466,
+      "triangles": 2466,
+      "nodes": 28,
+      "meshes": 28,
+      "materials": 8,
+      "textures": 12,
+      "degenerates_removed": 0,
+      "duplicates_removed": 0,
+      "sha256": "1e7962c1b7b71c44633234c960f6f95fdb46881c2f21ccb9990e5b27d6a80685"
+    },
+    {
+      "file": "tongling.glb",
+      "bytes": 35667872,
+      "unique_triangles": 228394,
+      "triangles": 460884,
+      "nodes": 1420,
+      "meshes": 200,
+      "materials": 54,
+      "textures": 25,
+      "degenerates_removed": 0,
+      "duplicates_removed": 0,
+      "sha256": "fa06320e7564877eb770d6fc0f1350e0c09decab57f719bf2329118ec26a2228"
+    },
+    {
+      "file": "core.glb",
+      "bytes": 25723820,
+      "unique_triangles": 157093,
+      "triangles": 157093,
+      "nodes": 64,
+      "meshes": 64,
+      "materials": 32,
+      "textures": 19,
+      "degenerates_removed": 0,
+      "duplicates_removed": 0,
+      "sha256": "3f5e368eecd0ea16a458512504c9b9f0a706c8a22454295d27530962c72426fd"
+    },
+    {
+      "file": "sports.glb",
+      "bytes": 10393172,
+      "unique_triangles": 21664,
+      "triangles": 21664,
+      "nodes": 28,
+      "meshes": 28,
+      "materials": 23,
+      "textures": 21,
+      "degenerates_removed": 0,
+      "duplicates_removed": 0,
+      "sha256": "939667f028ecea1c06e7e9034c0cb47f3002d10cababe7d4b79b44b55d77e1a1"
+    }
+  ]
+}

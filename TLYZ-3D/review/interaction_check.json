@@ -1,0 +1,79 @@
+{
+  "file": "Tongling.html",
+  "sha256": "f22edfa02efcbddb9b4cade2b1a9672dfc85db68b8e42ee930fd2576a13f7119",
+  "browser": "158.0.8127.108",
+  "offline": true,
+  "matched_entry_count": 16,
+  "tested": "Search by ID, click matching entry, check title and selection, toggle isolation on/off, close details, repeat. Full-scene ray pick on central landmark.",
+  "ray_pick": {
+    "wanted": "TL002",
+    "actual": "TL002"
+  },
+  "errors": [],
+  "objects": [
+    {
+      "id": "TL001",
+      "title": "学校正门"
+    },
+    {
+      "id": "TL002",
+      "title": "科技楼"
+    },
+    {
+      "id": "TL003",
+      "title": "逸夫楼"
+    },
+    {
+      "id": "TL004",
+      "title": "体育馆"
+    },
+    {
+      "id": "TL101",
+      "title": "一中广场"
+    },
+    {
+      "id": "TL102",
+      "title": "一中运动场"
+    },
+    {
+      "id": "TL103",
+      "title": "书形雕塑"
+    },
+    {
+      "id": "TL104",
+      "title": "广场北草坪"
+    },
+    {
+      "id": "TL105",
+      "title": "体育馆前绿地"
+    },
+    {
+      "id": "TL007",
+      "title": "实验楼候选"
+    },
+    {
+      "id": "TL009",
+      "title": "广场南侧楼组"
+    },
+    {
+      "id": "TL010",
+      "title": "广场北侧楼"
+    },
+    {
+      "id": "TL011",
+      "title": "北区候选楼体 M05"
+    },
+    {
+      "id": "TL012",
+      "title": "北区候选楼体 M01"
+    },
+    {
+      "id": "TL013",
+      "title": "北区候选楼体 M02"
+    },
+    {
+      "id": "TL014",
+      "title": "北区候选楼体 M03"
+    }
+  ]
+}

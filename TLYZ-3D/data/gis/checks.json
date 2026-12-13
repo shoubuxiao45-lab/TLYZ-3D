@@ -1,0 +1,56 @@
+{
+  "scope": "二维设计估计与快照的一致性、平面楼组间及道路外扩与楼组之间的相交检查。不能据此推断实地精度。",
+  "offline_rebuild_matches": true,
+  "osm_boundary_id": "w853301959",
+  "source_area_m2": 71076.61,
+  "bounds_xy_m": [
+    -26.987,
+    -235.226,
+    266.082,
+    154.252
+  ],
+  "counts": {
+    "buildings": 10,
+    "roads": 9,
+    "water": 0,
+    "sports": 2,
+    "gates": 1,
+    "green": 4,
+    "parking": 0,
+    "poi": 2,
+    "squares": 2
+  },
+  "unique_ids": 30,
+  "overture_candidates": 17,
+  "estimated_building_groups": 10,
+  "surveyed_heights": 0,
+  "polygons_valid": 18,
+  "building_overlaps": [],
+  "full_width_road_building_overlaps": [],
+  "road_centreline_m": 906.29,
+  "uv_roundtrip_max_m": 0.001,
+  "outside_boundary": {
+    "road_centreline_m": {
+      "TL-R01": 1.417
+    },
+    "gate_end_max_distance_m": 3.796,
+    "note": "正门与校界斜交，模型门宽为估算，未强制移动或旋转门房。"
+  },
+  "satellite_check": {
+    "red_pixels": 107,
+    "robust_fit_uv_angle_radius_half_length": [
+      212.24,
+      -79.702,
+      -6.41,
+      44.533,
+      39.206
+    ],
+    "red_pixel_radial_median_abs_distance_m": 6.55,
+    "pale_roof_pixel_count": 32,
+    "pale_roof_mean_uv_m": [
+      90.89,
+      -104.98
+    ],
+    "note": "距拟合红区的统计值，不是建筑或跑道定位误差。"
+  }
+}

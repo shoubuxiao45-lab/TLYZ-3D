@@ -1,0 +1,45 @@
+{
+  "file": "Tongling.html",
+  "size_bytes": 30542855,
+  "sha256": "f22edfa02efcbddb9b4cade2b1a9672dfc85db68b8e42ee930fd2576a13f7119",
+  "browser": "Chrome 158.0.8127.108",
+  "offline": true,
+  "protocol": "file:",
+  "errors": [],
+  "warnings": [],
+  "external_requests": [],
+  "scenes": [
+    {
+      "scene": "tongling",
+      "quality": "detail",
+      "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "width": 1260,
+      "height": 800,
+      "camera": [
+        -42.34874151282902,
+        8.19414988144542,
+        7.299999999999998
+      ],
+      "target": [
+        13.91193185120602,
+        -1.5678495359566398,
+        3.5
+      ],
+      "fov": 40,
+      "mode": "orbit",
+      "white": false,
+      "isolated": null,
+      "selected": null,
+      "assets": 16,
+      "stats": {
+        "nodes": 1420,
+        "instances": 24,
+        "batches": 86
+      },
+      "calls": 88,
+      "triangles": 345856,
+      "version": "178",
+      "missing": []
+    }
+  ]
+}

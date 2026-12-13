@@ -1,0 +1,55 @@
+{
+  "scene": "tongling",
+  "quality": "detail",
+  "renderer": "ANGLE (Intel, Intel(R) Graphics (0x00007D67) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "width": 1920,
+  "height": 1080,
+  "camera": [
+    8.845590741368701,
+    7.05376113803591,
+    1.73
+  ],
+  "target": [
+    9.836719175461837,
+    6.920853549343288,
+    1.73
+  ],
+  "fov": 62,
+  "mode": "walk",
+  "white": false,
+  "isolated": null,
+  "selected": null,
+  "assets": 16,
+  "stats": {
+    "nodes": 1420,
+    "instances": 24,
+    "batches": 86
+  },
+  "calls": 83,
+  "triangles": 335104,
+  "version": "178",
+  "missing": [],
+  "seconds": 60.001599999999996,
+  "warmup": 3,
+  "frames": 2320,
+  "fps": 38.66563558305112,
+  "p95Ms": 33.30000000000291,
+  "maxCalls": 83,
+  "maxTriangles": 341944,
+  "route": {
+    "start": [
+      8.845589364092948,
+      7.053761322999646,
+      1.73
+    ],
+    "end": [
+      30.649841294214504,
+      4.1255199108561165,
+      1.73
+    ],
+    "periodSeconds": 20,
+    "panRadians": 0.39,
+    "eyeZ": 1.73
+  },
+  "browser": "Chrome 158.0.8127.108 headless"
+}

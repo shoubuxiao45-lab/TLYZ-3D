@@ -1,0 +1,30 @@
+<?xml version='1.0' encoding='utf-8'?>
+<osm version="0.6" source="https://api.openstreetmap.org/api/0.6/map?bbox=117.821,30.930,117.837,30.943" retrieved_utc="2026-12-12T19:54:04Z" attribution="https://www.openstreetmap.org/copyright" license="https://opendatacommons.org/licenses/odbl/1-0/" copyright="OpenStreetMap and contributors">
+  <node id="7959695403" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9358501" lon="117.8269586" />
+  <node id="7959695404" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9376834" lon="117.8275437" />
+  <node id="7959695405" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9379933" lon="117.8277192" />
+  <node id="7959695406" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9381262" lon="117.8278707" />
+  <node id="7959695407" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9377660" lon="117.8295158" />
+  <node id="7959695408" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9376509" lon="117.8294917" />
+  <node id="7959695409" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9367476" lon="117.8291992" />
+  <node id="7959695410" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9365645" lon="117.8299426" />
+  <node id="7959695411" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9362634" lon="117.8300252" />
+  <node id="7959695412" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9346132" lon="117.8294848" />
+  <node id="7959695413" version="1" timestamp="2020-09-30T13:02:29Z" lat="30.9346132" lon="117.8294057" />
+  <way id="853301959" version="1" timestamp="2020-09-30T13:02:29Z">
+    <nd ref="7959695403" />
+    <nd ref="7959695404" />
+    <nd ref="7959695405" />
+    <nd ref="7959695406" />
+    <nd ref="7959695407" />
+    <nd ref="7959695408" />
+    <nd ref="7959695409" />
+    <nd ref="7959695410" />
+    <nd ref="7959695411" />
+    <nd ref="7959695412" />
+    <nd ref="7959695413" />
+    <nd ref="7959695403" />
+    <tag k="amenity" v="school" />
+    <tag k="name" v="铜陵市第一中学" />
+  </way>
+</osm>

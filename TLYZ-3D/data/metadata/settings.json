@@ -1,0 +1,61 @@
+{
+  "view": {
+    "camera": [
+      -43,
+      3.4,
+      7.3
+    ],
+    "target": [
+      14,
+      0,
+      3.5
+    ],
+    "center": [
+      121,
+      -28,
+      4
+    ],
+    "overview": [
+      -198,
+      -124,
+      267
+    ],
+    "walkCamera": [
+      8,
+      8,
+      1.73
+    ],
+    "walkTarget": [
+      102,
+      6,
+      1.73
+    ],
+    "extent": 430,
+    "fov": 40
+  },
+  "landmarks": {
+    "gate": [
+      0,
+      0
+    ],
+    "science": [
+      114,
+      0
+    ],
+    "yifu": [
+      64,
+      60
+    ],
+    "gym": [
+      90,
+      -104
+    ]
+  },
+  "gym": {
+    "width": 54,
+    "depth": 72,
+    "height": 24
+  },
+  "default_levels": 3,
+  "building_parameters": {}
+}

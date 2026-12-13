@@ -1,0 +1,34 @@
+{
+  "core.glb": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "types": [],
+    "examples": []
+  },
+  "sports.glb": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "types": [],
+    "examples": []
+  },
+  "tongling.glb": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "types": [],
+    "examples": []
+  },
+  "white.glb": {
+    "version": "2.0.0-dev.3.10",
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "types": [],
+    "examples": []
+  }
+}

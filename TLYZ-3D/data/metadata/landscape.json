@@ -1,0 +1,14 @@
+{
+  "scope": "铜陵市第一中学学院路本部。景观构件依校方照片示意，方位、尺度、树种、数量与坐标未经测量。校外仅绘制门前街道示意。",
+  "references": {
+    "plaza": [5530,6113,5539],
+    "athletics": [5531,6113],
+    "gym": [5540,6113],
+    "street": [5529,6113]
+  },
+  "book": {"width":5.65, "height":4.20, "plinth":1.16, "material":"gold"},
+  "track": {"lanes":8, "terraces":8, "standLength":72.0, "colors":["#d7a849","#bc503d","#37796a"]},
+  "street": {"edgesU":[-45,-5.3], "extensionV":[-97,107], "slope":0.1575, "roadWidth":17.8},
+  "plaza": {"stonePitch":1.22, "poleHeight":12.5, "bollardRadius":0.215, "treeU":[21.7,33.6,46,61.7,76.3,90]},
+  "vegetation": {"seed":1958, "palms":[[70,35.2,5.3],[74,36.1,4.9],[88,34.6,4.2]], "backgroundSpacing":7.8, "backgroundScale":0.84}
+}

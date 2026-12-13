@@ -1,0 +1,13 @@
+__pycache__/
+.venv/
+node_modules/
+*.pyc
+*.blend*
+*.glb
+*.mp4
+*.wkt
+*.zip
+*.log
+.env*
+scratch/
+Tongling.html

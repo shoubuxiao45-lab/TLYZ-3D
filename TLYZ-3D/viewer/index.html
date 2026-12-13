@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e2429">
+  <title>铜陵市第一中学 · 本部｜三维校园</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+  <main id="stage" aria-label="铜陵一中三维视图">
+    <canvas id="world" tabindex="0" aria-label="拖动环绕，滚轮缩放，单击建筑查看信息"></canvas>
+    <div id="loading" role="status">
+      <div class="spinner"></div><div id="loadText">正在加载校园模型</div>
+      <div id="loadHint">首次打开时需要准备几何体与材质</div>
+    </div>
+    <div id="ui">
+      <header>
+        <div class="brand">
+          <svg width="52" height="40" viewBox="0 0 58 40" class="mark" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round">
+            <path d="M1 36h56M4 33V13h12V8h26v5h12v20M2 13h12m30 0h12M14 8h30M21 4h16"/>
+            <path d="M9 17v15m4-15v15m32-15v15m4-15v15M20 12v20m5-20v20m4-20v20m4-20v20m5-20v20M17 24h24M22 32h14M19 20h20"/>
+          </svg>
+          <div><h1>铜陵市第一中学<span>本部</span></h1><div class="smallcaps">TONGLING NO. 1 HIGH SCHOOL</div></div>
+        </div>
+        <label id="stageSwitcher" class="choose"><i data-icon="layers"></i><select id="scenes" aria-label="切换场景"></select><i data-icon="down"></i></label>
+        <div class="toptools">
+          <select id="quality" title="画质与锐度" aria-label="画质与锐度"><option value="detail">高清</option><option value="soft">柔和</option><option value="fast">流畅</option></select>
+          <div class="segment" aria-label="材质模式">
+            <button id="pbr" aria-pressed="true" title="显示模型原材质">材质</button>
+            <button id="clay" aria-pressed="false" title="切换白模（B）">白模</button>
+          </div>
+          <button id="help" class="icon" aria-label="操作帮助" title="操作帮助（?）"><i data-icon="help"></i></button>
+        </div>
+      </header>
+      <div id="sources" title="数据可靠性说明"><span class="status"></span><span id="subtitle"></span></div>
+      <div class="tools">
+        <button id="north" title="复位模型方向" aria-label="复位方向">
+          <span id="rose"><b id="orient">N</b>
+            <svg width="20" height="32" viewBox="0 0 20 32"><path fill="#b53b2f" d="M10 0 18 20 10 16 2 20Z"/><path fill="#95a3a1" d="M10 32 18 20 10 16 2 20Z"/></svg>
+          </span>
+        </button>
+        <div class="toolbox">
+          <button id="home" title="回到初始视角（H）" class="icon" aria-label="回到初始视角"><i data-icon="home"></i></button>
+          <button id="plus" title="拉近" class="icon" aria-label="拉近"><i data-icon="plus"></i></button>
+          <button id="minus" title="拉远" class="icon" aria-label="拉远"><i data-icon="minus"></i></button>
+          <button id="expand" title="切换全屏" class="icon" aria-label="切换全屏"><i data-icon="expand"></i></button>
+        </div>
+      </div>
+      <aside id="details" hidden>
+        <div class="row"><code id="assetId"></code><button id="close" class="icon" aria-label="关闭详情"><i data-icon="cross"></i></button></div>
+        <h2 id="assetTitle"></h2>
+        <p id="assetDesc"></p>
+        <div id="sourceInfo"><span id="sourceName"></span><a target="_blank" rel="noopener noreferrer" id="sourceLink">查看来源<i data-icon="external"></i></a></div>
+        <div class="actions">
+          <button id="focus"><i data-icon="target"></i>聚焦</button>
+          <button id="isolate" aria-pressed="false"><i data-icon="cube"></i><span>独立查看</span></button>
+        </div>
+      </aside>
+      <aside id="places" hidden>
+        <div class="row"><h2>地点索引</h2><button id="closePlaces" class="icon" aria-label="收起地点索引"><i data-icon="cross"></i></button></div>
+        <label id="searchBox"><i data-icon="search"></i><input id="search" placeholder="查名称或编号" aria-label="搜索地点" autocomplete="off" type="search"></label>
+        <div id="placeList"></div>
+      </aside>
+      <div id="walkKeys" hidden>
+        <button data-key="KeyW" aria-label="前进">↑</button><button data-key="KeyA" aria-label="左移">←</button><button data-key="KeyS" aria-label="后退">↓</button><button data-key="KeyD" aria-label="右移">→</button>
+      </div>
+      <div id="hover" hidden></div>
+      <div id="hint" role="status" hidden></div>
+      <div id="dock">
+        <div class="modes">
+          <button id="orbit" aria-pressed="true" title="环绕浏览（O）"><i data-icon="orbit"></i>环绕</button>
+          <button id="walk" aria-pressed="false" title="第一人称漫游（W）"><i data-icon="walk"></i>漫游</button>
+          <button id="sky" aria-pressed="false" title="鸟瞰（T）"><i data-icon="sky"></i>鸟瞰</button>
+        </div>
+        <button id="index" aria-expanded="false" title="查找地点（F）"><i data-icon="pin"></i><span>地点</span><i data-icon="up"></i></button>
+        <button id="fold" class="icon" aria-expanded="true" aria-label="折叠工具栏" title="折叠工具栏"><i data-icon="down"></i></button>
+      </div>
+      <div id="guide">左键旋转　右键平移　滚轮缩放　点击建筑查看详情</div>
+    </div>
+    <a id="license" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · Overture Maps · Shi et al. 2023 · Copernicus 2026</a>
+    <dialog id="guidePanel">
+      <div class="row"><h2>浏览指南</h2><form method="dialog"><button class="icon" aria-label="关闭帮助"><i data-icon="cross"></i></button></form></div>
+      <dl>
+        <dt>环绕 <kbd>O</kbd></dt><dd>左键旋转、右键平移、滚轮缩放。触屏单指旋转，双指平移或缩放。</dd>
+        <dt>漫游 <kbd>W</kbd></dt><dd>拖动画面转头，按 W A S D 或方向键行走，按住 Shift 快行。触屏使用左下方方向键。</dd>
+        <dt>地点 <kbd>F</kbd></dt><dd>直接点击建筑，或在地点索引中搜索名称和编号。进入独立查看后可旋转检查立面。</dd>
+        <dt>视图</dt><dd>H 回初始视角，T 鸟瞰，B 切换白模，Esc 退出当前操作。</dd>
+      </dl>
+      <p id="sourceNote"></p>
+    </dialog>
+  </main>
+  <script>
+    if (location.protocol === 'file:') {
+      document.querySelector('#loadText').textContent='请用项目启动程序打开三维校园';
+      document.querySelector('#loadHint').textContent='或从项目根目录运行 python -m http.server 8000 --bind 127.0.0.1 ，打开 http://127.0.0.1:8000/viewer/';
+      document.querySelector('.spinner').hidden=true;
+    }
+  </script>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

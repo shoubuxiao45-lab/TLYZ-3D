@@ -1,0 +1,372 @@
+{
+  "pass": true,
+  "note": "GLB 导入 Blender 并保存、再打开后的 ENU 世界坐标包围盒对照。仅验证数据转换，无法反映实地测量精度。",
+  "blender": "4.5.9 LTS",
+  "scene": "scene/Tongling.blend",
+  "scene_bytes": 21796873,
+  "meshes": 200,
+  "mesh_nodes": 1420,
+  "triangles_including_instances": 460884,
+  "materials": 54,
+  "packed_images": 26,
+  "missing_images": [],
+  "cameras": [
+    "CAM_01  正门向内",
+    "CAM_002  科技楼",
+    "CAM_003  逸夫楼",
+    "CAM_004  体育馆",
+    "CAM_101  一中广场",
+    "CAM_102  一中运动场",
+    "CAM_103  书形雕塑",
+    "CAM_007  实验楼候选",
+    "CAM_90  校园鸟瞰",
+    "CAM_91  北向上正交总图"
+  ],
+  "threshold_pct": 0.5,
+  "position_threshold_m": 0.01,
+  "reference_count": 16,
+  "max_dimension_delta_pct": 6.29e-05,
+  "max_bound_delta_m": 9e-06,
+  "objects": {
+    "TL001": {
+      "pass": true,
+      "bounds_m": [
+        [
+          -2.921343,
+          -25.183434,
+          0.0
+        ],
+        [
+          10.784944,
+          24.29088,
+          4.6
+        ]
+      ],
+      "dimension_delta_pct": [
+        4.52e-05,
+        7.6e-06,
+        2.1e-06
+      ],
+      "max_bound_delta_m": 3.6e-06
+    },
+    "TL002": {
+      "pass": true,
+      "bounds_m": [
+        [
+          104.41227,
+          -46.930325,
+          0.0
+        ],
+        [
+          164.885239,
+          17.547262,
+          32.200001
+        ]
+      ],
+      "dimension_delta_pct": [
+        1.5e-05,
+        1.05e-05,
+        2.4e-06
+      ],
+      "max_bound_delta_m": 8.6e-06
+    },
+    "TL003": {
+      "pass": true,
+      "bounds_m": [
+        [
+          68.943848,
+          25.908407,
+          0.0
+        ],
+        [
+          170.577942,
+          61.01614,
+          23.0
+        ]
+      ],
+      "dimension_delta_pct": [
+        4.2e-06,
+        7.9e-06,
+        0.0
+      ],
+      "max_bound_delta_m": 2.8e-06
+    },
+    "TL007": {
+      "pass": true,
+      "bounds_m": [
+        [
+          98.088882,
+          48.568829,
+          0.0
+        ],
+        [
+          167.092712,
+          91.595619,
+          16.629999
+        ]
+      ],
+      "dimension_delta_pct": [
+        1e-07,
+        1.4e-06,
+        5e-06
+      ],
+      "max_bound_delta_m": 2.4e-06
+    },
+    "TL004": {
+      "pass": true,
+      "bounds_m": [
+        [
+          37.403595,
+          -144.67543,
+          -0.385228
+        ],
+        [
+          115.187141,
+          -82.174194,
+          24.0
+        ]
+      ],
+      "dimension_delta_pct": [
+        4.6e-06,
+        6.5e-06,
+        8.7e-06
+      ],
+      "max_bound_delta_m": 5e-06
+    },
+    "TL009": {
+      "pass": true,
+      "bounds_m": [
+        [
+          17.84339,
+          -54.684612,
+          0.0
+        ],
+        [
+          100.631851,
+          -27.10815,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        2e-06,
+        6.5e-06,
+        3e-07
+      ],
+      "max_bound_delta_m": 2.3e-06
+    },
+    "TL010": {
+      "pass": true,
+      "bounds_m": [
+        [
+          25.71039,
+          41.146389,
+          0.0
+        ],
+        [
+          62.018848,
+          60.560608,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        4.6e-06,
+        5.7e-06,
+        3e-07
+      ],
+      "max_bound_delta_m": 2.1e-06
+    },
+    "TL011": {
+      "pass": true,
+      "bounds_m": [
+        [
+          50.223705,
+          66.994698,
+          0.0
+        ],
+        [
+          88.982307,
+          89.632317,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        3.13e-05,
+        4.3e-06,
+        3e-07
+      ],
+      "max_bound_delta_m": 7.4e-06
+    },
+    "TL012": {
+      "pass": true,
+      "bounds_m": [
+        [
+          65.568108,
+          106.50116,
+          0.0
+        ],
+        [
+          104.648888,
+          145.582901,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        1e-07,
+        2.22e-05,
+        3e-07
+      ],
+      "max_bound_delta_m": 9e-06
+    },
+    "TL013": {
+      "pass": true,
+      "bounds_m": [
+        [
+          126.968948,
+          96.453949,
+          0.0
+        ],
+        [
+          161.052048,
+          130.342087,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        1.9e-06,
+        6.4e-06,
+        3e-07
+      ],
+      "max_bound_delta_m": 3.2e-06
+    },
+    "TL014": {
+      "pass": true,
+      "bounds_m": [
+        [
+          175.011383,
+          86.54248,
+          0.0
+        ],
+        [
+          205.080566,
+          100.442528,
+          12.79
+        ]
+      ],
+      "dimension_delta_pct": [
+        1.11e-05,
+        1.94e-05,
+        3e-07
+      ],
+      "max_bound_delta_m": 6.4e-06
+    },
+    "TL101": {
+      "pass": true,
+      "bounds_m": [
+        [
+          -1.624964,
+          -39.48494,
+          -0.133552
+        ],
+        [
+          115.200882,
+          16.753,
+          12.653
+        ]
+      ],
+      "dimension_delta_pct": [
+        5.1e-06,
+        3e-07,
+        1.64e-05
+      ],
+      "max_bound_delta_m": 4e-06
+    },
+    "TL102": {
+      "pass": true,
+      "bounds_m": [
+        [
+          141.933884,
+          -186.215515,
+          -0.07
+        ],
+        [
+          255.711807,
+          -19.718967,
+          12.05
+        ]
+      ],
+      "dimension_delta_pct": [
+        3.1e-06,
+        4.6e-06,
+        1.6e-06
+      ],
+      "max_bound_delta_m": 6.3e-06
+    },
+    "TL103": {
+      "pass": true,
+      "bounds_m": [
+        [
+          67.995499,
+          -10.35351,
+          0.065
+        ],
+        [
+          71.123817,
+          -4.263956,
+          6.36
+        ]
+      ],
+      "dimension_delta_pct": [
+        3.88e-05,
+        6.29e-05,
+        2.2e-06
+      ],
+      "max_bound_delta_m": 3.9e-06
+    },
+    "TL104": {
+      "pass": true,
+      "bounds_m": [
+        [
+          21.568001,
+          13.322,
+          -0.350438
+        ],
+        [
+          97.568977,
+          37.620998,
+          6.0198
+        ]
+      ],
+      "dimension_delta_pct": [
+        4.5e-06,
+        4.8e-06,
+        2.9e-05
+      ],
+      "max_bound_delta_m": 2.6e-06
+    },
+    "TL105": {
+      "pass": true,
+      "bounds_m": [
+        [
+          7.388,
+          -138.448944,
+          -0.101832
+        ],
+        [
+          56.303909,
+          -48.495998,
+          2.907998
+        ]
+      ],
+      "dimension_delta_pct": [
+        1.5e-06,
+        6.3e-06,
+        1.63e-05
+      ],
+      "max_bound_delta_m": 4.1e-06
+    }
+  },
+  "generated_sha256": {
+    "Tongling.blend": "9108be4b1cfb912288b7e53f3c9cf61274a0951993e70c248fda990861d953fc"
+  },
+  "distribution_note": "公开副本把 Blender 内的工作目录记录改为相对路径。包围盒与网格检查针对同一几何，文件摘要使用发布副本。"
+}

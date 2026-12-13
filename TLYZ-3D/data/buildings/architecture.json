@@ -1,0 +1,22 @@
+{
+  "gate": {
+    "id": "TL-G01", "name": "正门", "width": 48.8, "depth": 8, "height": 4.6, "uv": [0,0],
+    "materials": {"brick": "brick", "shade": "brickDark", "trim": "ivory", "tablet": "#803f37", "letters": "#dcb27b"},
+    "source": "https://www.tlyz.net/index/index/article?id=5529",
+    "confidence": "碑石和门房按学院路校门实景推算，尺寸是照片比例估值，题字以字体排版近似。"
+  },
+  "science": {
+    "id": "TL-B01", "name": "科技楼", "width": 60, "depth": 48, "height": 32.2, "uv": [114,0],
+    "materials": {"brick": "brick", "shade": "brickDark", "trim": "ivory", "dome": "white", "rooflight": "#849d9f"},
+    "dome_ribs": 16, "rooflight_bays": 19,
+    "source": "https://www.tlyz.net/index/index/article?id=5539",
+    "confidence": "穹顶、徽牌、拱顶窗、弧形门厅和玻璃采光顶据官网照片。位置、高度和运动场一侧的体量分段为估计。"
+  },
+  "yifu": {
+    "id": "TL-B02", "name": "逸夫楼", "width": 16, "depth": 100, "height": 23, "uv": [64,60],
+    "materials": {"brick": "brick", "shade": "brickDark", "trim": "ivory", "letters": "gold"},
+    "landing_steps": 11,
+    "source": "https://www.tlyz.net/index/index/article?id=5544",
+    "confidence": "西段外廊、折返楼梯及竖排题字可见。东段及其与西段的连接按两次开放日航拍推算，边界和进深待核。"
+  }
+}

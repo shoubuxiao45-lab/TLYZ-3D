@@ -1,0 +1,40 @@
+[
+  {
+    "title": "晴光入卷",
+    "file": "score60.wav",
+    "seconds": 60,
+    "sample_rate": 48000,
+    "channels": 2,
+    "frames": 2880000,
+    "bpm": 96,
+    "bars": 24,
+    "time_signature": "4/4",
+    "tonic": "Bb major",
+    "bit_depth": 16,
+    "tempo_unit": "quarter",
+    "sha256": "3725a5a9ee3967181491f647110ed6d3444e1a6ab5dddaa156e51a51874bbc12",
+    "lr_correlation": 0.6337,
+    "integrated_lufs": -17.0,
+    "true_peak_dbtp": -4.5,
+    "lra_lu": 2.4
+  },
+  {
+    "title": "绿道风铃",
+    "file": "score36.wav",
+    "seconds": 36,
+    "sample_rate": 48000,
+    "channels": 2,
+    "frames": 1728000,
+    "bpm": 80,
+    "bars": 12,
+    "time_signature": "12/8",
+    "tonic": "D major",
+    "bit_depth": 16,
+    "tempo_unit": "dotted quarter",
+    "sha256": "ab9068e6f123270e49003547871e32f3a80524ee733c2739f6a0227234c8fb92",
+    "lr_correlation": 0.5294,
+    "integrated_lufs": -17.0,
+    "true_peak_dbtp": -4.8,
+    "lra_lu": 3.0
+  }
+]

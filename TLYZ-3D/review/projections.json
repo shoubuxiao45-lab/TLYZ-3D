@@ -1,0 +1,117 @@
+{
+  "method": "GLB 朝上三角面向 ENU 水平投影，5 毫米计算网格。投影包括屋檐、台阶、门廊与窗台，来源面为校内估计轮廓。IoU 衡量二者面积交并比，不反映实地位置误差。",
+  "road_overlap_source_buildings_m2": 0.0,
+  "road_overlap_water_m2": 0.0,
+  "buildings": [
+    {
+      "id": "TL002",
+      "name": "科技楼",
+      "anchor": "TL-B01",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 1836.01,
+      "projected_m2": 2186.55,
+      "coverage_pct": 100.0,
+      "iou_pct": 83.97,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL003",
+      "name": "逸夫楼",
+      "anchor": "TL-B02",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 1823.98,
+      "projected_m2": 1988.7,
+      "coverage_pct": 100.0,
+      "iou_pct": 91.72,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL004",
+      "name": "体育馆",
+      "anchor": "TL-B04",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 3044.92,
+      "projected_m2": 3393.38,
+      "coverage_pct": 100.0,
+      "iou_pct": 89.73,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL007",
+      "name": "实验楼候选",
+      "anchor": "TL-B03",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 1559.99,
+      "projected_m2": 1622.19,
+      "coverage_pct": 100.0,
+      "iou_pct": 96.17,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL009",
+      "name": "广场南侧楼组",
+      "anchor": "TL-B05",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 1326.01,
+      "projected_m2": 1392.62,
+      "coverage_pct": 100.0,
+      "iou_pct": 95.22,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL010",
+      "name": "广场北侧楼",
+      "anchor": "TL-B06",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 492.99,
+      "projected_m2": 526.53,
+      "coverage_pct": 100.0,
+      "iou_pct": 93.63,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL011",
+      "name": "北区候选楼体 M05",
+      "anchor": "TL-B07",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 535.0,
+      "projected_m2": 556.81,
+      "coverage_pct": 100.0,
+      "iou_pct": 96.08,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL012",
+      "name": "北区候选楼体 M01",
+      "anchor": "TL-B08",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 982.46,
+      "projected_m2": 1009.0,
+      "coverage_pct": 100.0,
+      "iou_pct": 97.37,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL013",
+      "name": "北区候选楼体 M02",
+      "anchor": "TL-B09",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 599.56,
+      "projected_m2": 632.67,
+      "coverage_pct": 100.0,
+      "iou_pct": 94.77,
+      "projection_over_road_m2": 0.0
+    },
+    {
+      "id": "TL014",
+      "name": "北区候选楼体 M03",
+      "anchor": "TL-B10",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 260.72,
+      "projected_m2": 276.84,
+      "coverage_pct": 100.0,
+      "iou_pct": 94.18,
+      "projection_over_road_m2": 0.0
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "铜陵一中_横屏60秒_4K.mp4",
+    "bytes": 50327472,
+    "sha256": "843c715ecaf2c7de3e04fbc4d5eb330a5ea40d76a5fc3873fcc1cfab54b441b8",
+    "resolution": [
+      3840,
+      2160
+    ],
+    "fps": "30/1",
+    "frames": 1800,
+    "seconds": 60.0,
+    "audio_seconds": 60.0,
+    "video": "H.264 High yuv420p",
+    "audio": "AAC stereo 48 kHz",
+    "faststart": true,
+    "decoded_without_errors": true
+  },
+  {
+    "name": "铜陵一中_竖屏36秒_4K.mp4",
+    "bytes": 30658614,
+    "sha256": "6a2a5562e5f6ddb5608f08cfdd5887c202a7539a730178da43b22b3a57ba05f9",
+    "resolution": [
+      2160,
+      3840
+    ],
+    "fps": "30/1",
+    "frames": 1080,
+    "seconds": 36.0,
+    "audio_seconds": 36.0,
+    "video": "H.264 High yuv420p",
+    "audio": "AAC stereo 48 kHz",
+    "faststart": true,
+    "decoded_without_errors": true
+  }
+]

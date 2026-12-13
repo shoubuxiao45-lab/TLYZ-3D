@@ -1,0 +1,1119 @@
+{
+  "type": "FeatureCollection",
+  "source": "https://overturemaps-us-west-2.s3.us-west-2.amazonaws.com/release/2026-11-18.0/theme=buildings/type=building/part-00482-eb78bcaf-f284-5534-be27-258a88f09205-c000.zstd.parquet",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "2027db8e-ac25-42ba-a18c-c94cb8af686a",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82792663574219,
+          "xmax": 117.8283462524414,
+          "ymin": 30.937694549560547,
+          "ymax": 30.93804931640625
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8282452,
+              30.9376975
+            ],
+            [
+              117.8283337,
+              30.9379697
+            ],
+            [
+              117.8280179,
+              30.938046
+            ],
+            [
+              117.8279294,
+              30.9377737
+            ],
+            [
+              117.8282452,
+              30.9376975
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M01"
+    },
+    {
+      "type": "Feature",
+      "id": "c8d1a51f-90cf-4bf8-a4b3-f549ad5478f9",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82855987548828,
+          "xmax": 117.82892608642578,
+          "ymin": 30.937602996826172,
+          "ymax": 30.937911987304688
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8288764,
+              30.9376734
+            ],
+            [
+              117.8286753,
+              30.9376975
+            ],
+            [
+              117.8286946,
+              30.9378175
+            ],
+            [
+              117.8289112,
+              30.9377916
+            ],
+            [
+              117.8289241,
+              30.9378716
+            ],
+            [
+              117.8286147,
+              30.9379087
+            ],
+            [
+              117.8285717,
+              30.9376419
+            ],
+            [
+              117.8288656,
+              30.9376067
+            ],
+            [
+              117.8288764,
+              30.9376734
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M02"
+    },
+    {
+      "type": "Feature",
+      "id": "0f044978-f1dd-45ca-86a8-4a72bf85f50c",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82906341552734,
+          "xmax": 117.82939910888672,
+          "ymin": 30.937517166137695,
+          "ymax": 30.937639236450195
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8290909,
+              30.937639
+            ],
+            [
+              117.8290755,
+              30.9375457
+            ],
+            [
+              117.8293075,
+              30.9375173
+            ],
+            [
+              117.8293163,
+              30.9375706
+            ],
+            [
+              117.8293782,
+              30.937563
+            ],
+            [
+              117.8293848,
+              30.937603
+            ],
+            [
+              117.8290909,
+              30.937639
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M03"
+    },
+    {
+      "type": "Feature",
+      "id": "5b601dc4-db83-49b5-aeb0-ec4fca29a401",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82835388183594,
+          "xmax": 117.82880401611328,
+          "ymin": 30.9373779296875,
+          "ymax": 30.937557220458984
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.828356,
+              30.9374647
+            ],
+            [
+              117.8287657,
+              30.9373785
+            ],
+            [
+              117.8287916,
+              30.9374701
+            ],
+            [
+              117.8283819,
+              30.9375563
+            ],
+            [
+              117.828356,
+              30.9374647
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M04"
+    },
+    {
+      "type": "Feature",
+      "id": "4a143c3d-3b51-444c-b3da-708262d3e165",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82776641845703,
+          "xmax": 117.82817077636719,
+          "ymin": 30.937341690063477,
+          "ymax": 30.937543869018555
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8277697,
+              30.9374089
+            ],
+            [
+              117.8281365,
+              30.9373419
+            ],
+            [
+              117.8281689,
+              30.9374737
+            ],
+            [
+              117.8278021,
+              30.9375406
+            ],
+            [
+              117.8277697,
+              30.9374089
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M05"
+    },
+    {
+      "type": "Feature",
+      "id": "6e525c19-248a-46d1-911b-b7c4f8d7aabd",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.8282699584961,
+          "xmax": 117.82872009277344,
+          "ymin": 30.937280654907227,
+          "ymax": 30.93745231628418
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8286838,
+              30.9372815
+            ],
+            [
+              117.8287074,
+              30.9373735
+            ],
+            [
+              117.8282957,
+              30.9374521
+            ],
+            [
+              117.828272,
+              30.9373601
+            ],
+            [
+              117.8286838,
+              30.9372815
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M06"
+    },
+    {
+      "type": "Feature",
+      "id": "2d86c01f-b613-49ec-975a-d574e9d75792",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82879638671875,
+          "xmax": 117.82899475097656,
+          "ymin": 30.93715476989746,
+          "ymax": 30.93744659423828
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8288729,
+              30.937446
+            ],
+            [
+              117.8288634,
+              30.937313
+            ],
+            [
+              117.8288193,
+              30.9373154
+            ],
+            [
+              117.8288084,
+              30.9371633
+            ],
+            [
+              117.8289627,
+              30.9371551
+            ],
+            [
+              117.8289831,
+              30.9374402
+            ],
+            [
+              117.8288729,
+              30.937446
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M07"
+    },
+    {
+      "type": "Feature",
+      "id": "5cb88149-722f-4f44-bdeb-e1a6c5600640",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82862854003906,
+          "xmax": 117.82872772216797,
+          "ymin": 30.937177658081055,
+          "ymax": 30.937255859375
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8286536,
+              30.9371782
+            ],
+            [
+              117.8287154,
+              30.9371988
+            ],
+            [
+              117.8286916,
+              30.9372521
+            ],
+            [
+              117.8286298,
+              30.9372315
+            ],
+            [
+              117.8286536,
+              30.9371782
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M08"
+    },
+    {
+      "type": "Feature",
+      "id": "9c088f75-6d6f-4b1e-9f13-d6f77e02bb05",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82848358154297,
+          "xmax": 117.82858276367188,
+          "ymin": 30.936866760253906,
+          "ymax": 30.936914443969727
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8284969,
+              30.9368889
+            ],
+            [
+              117.8285709,
+              30.9368673
+            ],
+            [
+              117.8285809,
+              30.9368928
+            ],
+            [
+              117.8285069,
+              30.9369144
+            ],
+            [
+              117.8284969,
+              30.9368889
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M09"
+    },
+    {
+      "type": "Feature",
+      "id": "a30bff61-6ef4-41e8-904e-3d68e2c53c14",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82843780517578,
+          "xmax": 117.82857513427734,
+          "ymin": 30.936702728271484,
+          "ymax": 30.936853408813477
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8285427,
+              30.9367061
+            ],
+            [
+              117.8285618,
+              30.9368397
+            ],
+            [
+              117.8284688,
+              30.9368496
+            ],
+            [
+              117.8284497,
+              30.936716
+            ],
+            [
+              117.8285427,
+              30.9367061
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M10"
+    },
+    {
+      "type": "Feature",
+      "id": "1b0128b5-a19a-48e7-a2db-eb6093d1564b",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82853698730469,
+          "xmax": 117.82898712158203,
+          "ymin": 30.936389923095703,
+          "ymax": 30.936933517456055
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8286123,
+              30.9363905
+            ],
+            [
+              117.8286184,
+              30.9364441
+            ],
+            [
+              117.8288516,
+              30.9364243
+            ],
+            [
+              117.8288899,
+              30.9367593
+            ],
+            [
+              117.8288122,
+              30.9367659
+            ],
+            [
+              117.8288091,
+              30.9367391
+            ],
+            [
+              117.8288558,
+              30.9367351
+            ],
+            [
+              117.8288542,
+              30.9367217
+            ],
+            [
+              117.8287299,
+              30.9367323
+            ],
+            [
+              117.8287375,
+              30.9367993
+            ],
+            [
+              117.8289707,
+              30.9367795
+            ],
+            [
+              117.8289845,
+              30.9369001
+            ],
+            [
+              117.828627,
+              30.9369305
+            ],
+            [
+              117.8286209,
+              30.9368769
+            ],
+            [
+              117.8286699,
+              30.9368253
+            ],
+            [
+              117.8286016,
+              30.936777
+            ],
+            [
+              117.8286927,
+              30.9366813
+            ],
+            [
+              117.8285731,
+              30.9365968
+            ],
+            [
+              117.8285501,
+              30.9363958
+            ],
+            [
+              117.8286123,
+              30.9363905
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M11"
+    },
+    {
+      "type": "Feature",
+      "id": "c06db5cb-8b4d-4d8b-8ad6-3e4b66bee897",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.828369140625,
+          "xmax": 117.8284912109375,
+          "ymin": 30.936565399169922,
+          "ymax": 30.936660766601562
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8283818,
+              30.9365801
+            ],
+            [
+              117.8284745,
+              30.9365683
+            ],
+            [
+              117.8284882,
+              30.9366482
+            ],
+            [
+              117.8283955,
+              30.9366601
+            ],
+            [
+              117.8283818,
+              30.9365801
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M12"
+    },
+    {
+      "type": "Feature",
+      "id": "05140faf-9b74-4af7-b8b4-6046d8221dda",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.828369140625,
+          "xmax": 117.82848358154297,
+          "ymin": 30.936403274536133,
+          "ymax": 30.936542510986328
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8283812,
+              30.9365424
+            ],
+            [
+              117.8283702,
+              30.9364095
+            ],
+            [
+              117.8284584,
+              30.9364041
+            ],
+            [
+              117.8284693,
+              30.9365371
+            ],
+            [
+              117.8283812,
+              30.9365424
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M13"
+    },
+    {
+      "type": "Feature",
+      "id": "57acbcac-9807-4254-8c82-2c2a4ea15c79",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82744598388672,
+          "xmax": 117.82798767089844,
+          "ymin": 30.936260223388672,
+          "ymax": 30.936466217041016
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8274463,
+              30.9363733
+            ],
+            [
+              117.8276602,
+              30.9363342
+            ],
+            [
+              117.8276699,
+              30.9363738
+            ],
+            [
+              117.8277311,
+              30.9363626
+            ],
+            [
+              117.8277149,
+              30.9362967
+            ],
+            [
+              117.8278982,
+              30.9362633
+            ],
+            [
+              117.8279112,
+              30.9363159
+            ],
+            [
+              117.8279723,
+              30.9363048
+            ],
+            [
+              117.8279755,
+              30.9363179
+            ],
+            [
+              117.8278075,
+              30.9363486
+            ],
+            [
+              117.8278204,
+              30.9364013
+            ],
+            [
+              117.8274689,
+              30.9364655
+            ],
+            [
+              117.8274463,
+              30.9363733
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M14"
+    },
+    {
+      "type": "Feature",
+      "id": "878a0794-4b08-4842-b406-26602cd7dd0c",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82836151123047,
+          "xmax": 117.82876586914062,
+          "ymin": 30.936262130737305,
+          "ymax": 30.936384201049805
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8287636,
+              30.9363424
+            ],
+            [
+              117.828376,
+              30.9363836
+            ],
+            [
+              117.8283645,
+              30.9363034
+            ],
+            [
+              117.8287521,
+              30.9362622
+            ],
+            [
+              117.8287636,
+              30.9363424
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M15"
+    },
+    {
+      "type": "Feature",
+      "id": "4dd3e41f-df10-4371-b63e-b5bd0bd1f28b",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82807159423828,
+          "xmax": 117.82816314697266,
+          "ymin": 30.93622589111328,
+          "ymax": 30.936290740966797
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.8281604,
+              30.9362293
+            ],
+            [
+              117.8281616,
+              30.9362864
+            ],
+            [
+              117.8280733,
+              30.9362878
+            ],
+            [
+              117.8280721,
+              30.9362307
+            ],
+            [
+              117.8281604,
+              30.9362293
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M16"
+    },
+    {
+      "type": "Feature",
+      "id": "495ccbba-14eb-48e5-99fd-c8fa8f517ca4",
+      "properties": {
+        "sources": [
+          {
+            "property": "",
+            "dataset": "doi:10.5281/zenodo.8174931",
+            "license": "CC-BY-4.0",
+            "record_id": null,
+            "update_time": null,
+            "confidence": null,
+            "between": null,
+            "provider": "zenodo",
+            "resource": "east_asian_buildings",
+            "version": "2024-11-01"
+          }
+        ],
+        "is_underground": false,
+        "has_parts": false,
+        "version": 1,
+        "bbox": {
+          "xmin": 117.82774353027344,
+          "xmax": 117.828125,
+          "ymin": 30.93560218811035,
+          "ymax": 30.9360294342041
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              117.828101,
+              30.9359384
+            ],
+            [
+              117.8279091,
+              30.9360288
+            ],
+            [
+              117.8277443,
+              30.9357689
+            ],
+            [
+              117.8278266,
+              30.9357301
+            ],
+            [
+              117.8277966,
+              30.9356829
+            ],
+            [
+              117.8279611,
+              30.9356054
+            ],
+            [
+              117.8281109,
+              30.9358417
+            ],
+            [
+              117.8280561,
+              30.9358675
+            ],
+            [
+              117.828101,
+              30.9359384
+            ]
+          ]
+        ]
+      },
+      "internal_ref": "M17"
+    }
+  ],
+  "release": "2026-11-18.0",
+  "license": "ODbL-1.0",
+  "retrieved_utc": "2026-12-12T20:00:22Z",
+  "attribution": "Overture Maps Foundation. Contains data by Shi, Qian, et al. (2023), doi:10.5281/zenodo.8174931, CC BY 4.0. Spatial extraction and internal references added."
+}

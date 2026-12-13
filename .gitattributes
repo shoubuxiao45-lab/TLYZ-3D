@@ -1,0 +1,3 @@
+* -text
+*.py linguist-language=Python
+**/viewer/vendor/** linguist-vendored
