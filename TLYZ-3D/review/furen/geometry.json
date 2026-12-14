@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "identical_meshes": 44,
+  "embedded_images": true,
+  "registration": {
+    "assumption": "DWG 各轴近似对应东、北，单位米。匹配三个邻楼的候选框中心，只估计平移。",
+    "origin_cad": [
+      55569.59052,
+      22646.056672
+    ],
+    "rotation_deg": 6.43,
+    "estimated_door_uv": [
+      162.6063,
+      178.6933
+    ],
+    "estimated_angle_uv_deg": -7.396788,
+    "anchor_residual_m": {
+      "TL-B08": 1.59,
+      "TL-B09": 2.51,
+      "TL-B10": 1.392
+    },
+    "limitation": "中心残差反映候选面与图纸的拟合程度。模型的实际空间误差未知。"
+  },
+  "user_offset_m": 0.0,
+  "user_rotation_delta_deg": 0.0,
+  "footprint_m2": 1651.142,
+  "court_openings_m2": 817.081,
+  "court_to_footprint_min_m": 1.199,
+  "note": "检查校园、核心组与单体导出使用相同的顶点和索引。距离仅为建模计算结果。"
+}

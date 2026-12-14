@@ -37,6 +37,17 @@
       "projection_over_road_m2": 0.0
     },
     {
+      "id": "TL015",
+      "name": "辅仁图书馆",
+      "anchor": "TL-B11",
+      "base_faces_over_road_m2": 0.0,
+      "source_m2": 1651.12,
+      "projected_m2": 1763.75,
+      "coverage_pct": 100.0,
+      "iou_pct": 93.61,
+      "projection_over_road_m2": 0.0
+    },
+    {
       "id": "TL007",
       "name": "实验楼候选",
       "anchor": "TL-B03",

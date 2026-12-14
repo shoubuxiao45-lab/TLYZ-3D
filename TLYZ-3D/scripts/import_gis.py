@@ -11,7 +11,7 @@ def osm(r):
     return 'https://www.openstreetmap.org/'+{'w':'way','n':'node','r':'relation'}[r[0]]+'/'+r[1:]
 def load():
     rows=read('data/gis/campus.json')
-    rows['site']=poly(rows['boundary'])
+    rows['site']=poly(rows['boundary']).union(poly(rows['extension']))
     rows['built']=unary_union([poly(r) for r in rows['buildings']])
     rows['ponds']=unary_union([poly(r) for r in rows['water']])
     rows['sport']=unary_union([poly(r) for r in rows['sports']])
@@ -98,6 +98,23 @@ def buildings(m,d,white=False):
         lv=override.get('levels',r.get('levels_estimate') or cfg['default_levels'])
         h=override.get('height',lv*3.84+.9)
         gt=i in focus
+        if i=='TL-B11':
+            import furen as f
+            fc=f.config()
+            key=fc['id']
+            def locate(k):return uv(f.uv_point(fc,fc[k]))
+            s=m.part(key).place(uv(fc['door_uv']),a+math.radians(fc['angle_uv_deg']))
+            f.make(s,fc,white)
+            s.place()
+            m.assets.append(asset(key,r['name'],
+                '校方校园风景页写作“辅仁图书馆”，门头题字为“辅礽图书馆”。三层、弧形翼楼两层，设计高度 16.2 米。校方总图与旧底图近似配准，立面按照片复原。',page(6689),
+                [*ctr,8.1],locate('camera'),locate('target'),list(g.bounds),'铜陵市第一中学 · 图书馆实景',True,True,
+                level='A',anchor=i,polygon=r['points'],aliases=fc['aliases'],fov=fc['fov'],soloCamera=locate('soloCamera'),
+                soloTarget=locate('soloTarget'),soloFov=fc['soloFov'],
+                walkCamera=uv(f.uv_point(fc,[-3.05,-23.27,1.81])),
+                walkTarget=uv(f.uv_point(fc,[0,-2,5.45])),
+                noWalk=[list(g.exterior.coords)[:-1] for g in d['pit'].geoms]))
+            continue
         if gt:
             key,kind,pn,eye,target=focus[i]
             h=cfg['gym']['height'] if kind=='gym' else arch[kind]['height']

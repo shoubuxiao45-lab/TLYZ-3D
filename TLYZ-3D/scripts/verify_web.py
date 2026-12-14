@@ -24,6 +24,25 @@ with sync_playwright() as pw:
         assert not state['missing'] and state['triangles']>0
         print(name,state,flush=True)
     print(browser.version,q('c.info()'),flush=True)
+    if 'library' in sys.argv or 'library4k' in sys.argv:
+        import furen
+        from import_gis import uvpoint
+        cfg=furen.config()
+        site=json.loads((root/'data/gis/campus.json').read_text('utf8'))
+        def pos(v):return uvpoint(site,furen.uv_point(cfg,v))
+        (root/'review/furen').mkdir(exist_ok=True)
+        if 'library4k' in sys.argv:page.set_viewport_size({'width':3840,'height':2160})
+        q('c.quality("detail")');q('c.ui(false)')
+        shot('furen/entrance',"c.focus('TL015')")
+        for name,eye,target,fov in [
+            ('arcade',[-23,-27,3.32],[-10,-3.5,6.5],51),
+            ('inscription',[.5,-23,4.81],[0,-2.15,8.07],49),
+            ('balcony',[-34,-32,16],[-14,-4.5,5],54),
+            ('courts',[-20,-31,13.1],[-24,-14,1.5],59),
+            ('aerial',[-48,-66,53],[-6,-5,3],47)]:
+            shot('furen/'+name,"c.view(%r,%r,%r)"%(pos(eye),pos(target),fov))
+        shot('furen/isolated',"c.focus('TL015',true)")
+        q('c.home()');q('c.ui(true)');page.set_viewport_size({'width':1920,'height':1080})
     if 'trial' in sys.argv:
         for name in ('detail','fast'):
             q("c.quality('%s')"%name)

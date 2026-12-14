@@ -1,9 +1,9 @@
 {
   "file": "Tongling.html",
-  "sha256": "f22edfa02efcbddb9b4cade2b1a9672dfc85db68b8e42ee930fd2576a13f7119",
+  "sha256": "36903b0164045780c3b67fdac84987ba356a4aa0b637c057f98ea32823612708",
   "browser": "158.0.8127.108",
   "offline": true,
-  "matched_entry_count": 16,
+  "matched_entry_count": 17,
   "tested": "Search by ID, click matching entry, check title and selection, toggle isolation on/off, close details, repeat. Full-scene ray pick on central landmark.",
   "ray_pick": {
     "wanted": "TL002",
@@ -26,6 +26,10 @@
     {
       "id": "TL004",
       "title": "体育馆"
+    },
+    {
+      "id": "TL015",
+      "title": "辅仁图书馆"
     },
     {
       "id": "TL101",

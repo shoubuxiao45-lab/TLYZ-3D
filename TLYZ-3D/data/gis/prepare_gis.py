@@ -201,6 +201,21 @@ def build():
         building(
             ident, "北区候选楼体 " + k, k, k, "保留开放数据检测轮廓。用途、名称、楼高和现状待核。"
         )
+    # Keep the historical OSM polygon unchanged. The school plan locates
+    # the library beyond its northern edge. The patch only supports rendering.
+    import sys
+    sys.path.insert(0, str(BASE.parents[1] / "scripts"))
+    import furen, furen_court
+    fc = furen.config()
+    ext = fc["extension_uv"]
+    data["extension"] = dict(uv=ext, points=[enu(v) for v in ext], sources=["D3798", "P6113"],
+        estimated=True, basis="图书馆补模的地表边缘，外沿仅作衔接，非地籍或现行校界。")
+    def outline_fc(g):
+        return [list(q) for q in furen.uv_geometry(fc,g).exterior.coords[:-1]]
+    lib = building("B11", "辅仁图书馆", outline_fc(furen.footprint()),
+        "D3798 P6113 P6689 P6689-3 P3177 P5543 P3172",
+        "校方总图与航拍对应北侧扩建区。主楼、弧翼及两处庭院按总图重建，整体配准为估计。", 3)
+    lib.update(footprint_method="registered_school_plan", confidence="轮廓有总图依据，位置为近似配准", design_height_m=fc["height"])
     gate = feature(
         "gates",
         "G01",
@@ -234,6 +249,10 @@ def build():
         "P6113 P5540",
         "靠近体育馆入口的铺地，外轮廓为估计。",
     )
+    plaza = feature("squares", "S03", "图书馆前场", outline_fc(furen_court.plaza()),
+        {"place":"square"}, "D3798 P3177 P3177-14 P3184",
+        "总图平台控制范围，实际铺地扣除建筑和两处下沉广场。")
+    plaza["courts"] = [outline_fc(g) for g in furen_court.pit().geoms]
     for k, name, u, v in [("P01", "书形雕塑", 70, 0), ("P02", "广场旗杆", 14, 0)]:
         feature(
             "poi",
@@ -294,6 +313,12 @@ def build():
         )
         f.update(closed=False, width_m=width)
 
+    # Through the gap between the teaching block and the eastern pavilion.
+    access=feature("roads", "R10", "图书馆前通道",
+            [(169,40),(171,69),(162,96),(155,111),(155,138),(156,149),(151,152)],
+            {"highway":"footway","width":"4"}, "D3798 P6113 P3177",
+            "依据总图及楼间开口估计连接线，具体铺地边线与通行属性待核。","line")
+    access.update(closed=False,width_m=4)
     # Running field axis estimated from red track pixels. Positive long-axis vector is northeast.
     def sportuv(x, y):
         a = radians(-6.41)

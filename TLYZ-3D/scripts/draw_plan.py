@@ -40,8 +40,8 @@ PIN = "#ab462c"
 WHITE = "#ffffff"
 S = 2
 W, H = 1940, 1730
-PX = 3.40
-X, Y = 266, 740
+PX = 3.04
+X, Y = 292, 846
 img = Image.new("RGB", (W * S, H * S), BG)
 g = ImageDraw.Draw(img)
 
@@ -130,9 +130,13 @@ txt(W - 72, 124, "WGS 84    ·    X 东    Y 北    /    米", 19, MID, False, "
 line([(72, 176), (W - 72, 176)], LINE, 2)
 bd = ring(DATA["boundary"])
 poly(bd, WHITE)
+ext=ring(DATA["extension"])
+poly(ext,"#edf3ed","#a5b8b0",1.4)
 for name, col in [("squares", PLAZA), ("green", GREEN)]:
     for f in DATA[name]:
         poly(ring(f), col, "#a3b798", 1.2)
+for pit in DATA["squares"][2]["courts"]:
+    poly([uv(u,v) for u,v in pit],"#84a2a5",INK,.7)
 for f in DATA["roads"]:
     line(ring(f), ROAD, float(f["width_m"]) * PX)
 for f in DATA["sports"]:
@@ -140,7 +144,7 @@ for f in DATA["sports"]:
     for hole in f.get("holes", []):
         poly([to_xy(*p) for p in hole], "#c9e1bf", WHITE, 2)
 for i, f in enumerate(DATA["buildings"]):
-    col = TEAL if i in [0, 1, 3] else "#b7896b" if i < 6 else BUILDING
+    col = TEAL if i in [0, 1, 3, 10] else "#b7896b" if i < 6 else BUILDING
     poly(ring(f), col, INK, 1.4)
     u, v = (
         [(122, 0), (113, 56), (125, 87), (90, -104), (63, -35), (37, 56)][i]
@@ -159,17 +163,17 @@ txt(cx, cy - 53, "N", 21, INK, True, "mm")
 poly([(cx, cy - 34), (cx + 18, cy + 28), (cx, cy + 15), (cx - 18, cy + 28)], INK)
 x, y = 98, 1490
 for i in range(4):
-    box((x + 85 * i, y, x + 85 * (i + 1), y + 10), INK if i % 2 == 0 else WHITE)
-line([(x, y), (x + 340, y), (x + 340, y + 10), (x, y + 10), (x, y)], INK, 1.5)
+    box((x + 76 * i, y, x + 85 * (i + 1), y + 10), INK if i % 2 == 0 else WHITE)
+line([(x, y), (x + 304, y), (x + 304, y + 10), (x, y + 10), (x, y)], INK, 1.5)
 for i in [0, 1, 2, 4]:
-    txt(x + i * 85, y - 21, str(i * 25) + (" m" if i == 4 else ""), 17, MID, False, "mm")
+    txt(x + i * 76, y - 21, str(i * 25) + (" m" if i == 4 else ""), 17, MID, False, "mm")
 line([(1240, 215), (1240, 1540)], LINE, 2)
 x = 1304
 txt(x, 250, "楼组与证据", 29, TEAL, True)
 txt(W - 72, 250, "轮廓依据", 19, SOFT, True, "rm")
 for i, f in enumerate(DATA["buildings"]):
-    y = 325 + 60 * i
-    col = TEAL if i in [0, 1, 3] else "#b7896b" if i < 6 else BUILDING
+    y = 325 + 53 * i
+    col = TEAL if i in [0, 1, 3, 10] else "#b7896b" if i < 6 else BUILDING
     box((x, y - 16, x + 57, y + 16), col)
     txt(x + 28, y, f["id"][3:], 16, WHITE, True, "mm")
     txt(x + 78, y, f["name"], 22, INK, True)
@@ -185,7 +189,7 @@ for i, f in enumerate(DATA["buildings"]):
             "斜视照片",
         )[i]
         if i < 6
-        else "机器识别候选面",
+        else "校方总图与照片" if i==10 else "机器识别候选面",
         18,
         MID,
         False,
@@ -212,7 +216,7 @@ txt(x, 1251, "精度说明", 27, TEAL, True)
 for i, t in enumerate(
     [
         "正门中心为估计原点，入校方向为东偏南约 6°。",
-        "建筑根据 17 个候选面和校园实景辨认及分组。",
+        "北侧浅绿底为图书馆补模范围，非新校界。",
         "运动场参考 10 米分辨率卫星影像拟合。",
         "未确认的区域留空，楼高与路宽均待测。",
         "本图仅供建模参考，不作为测量或通行依据。",

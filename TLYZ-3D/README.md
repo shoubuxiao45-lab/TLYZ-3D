@@ -1,24 +1,30 @@
 # 铜陵市第一中学 · 学院路本部 · 三维校园
 
-> 本页为完整包使用手册。文中的离线页面、BLEND 和 GLB 随[完整包](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip)提供。仅克隆源码时，请先设置本机中文字体 AHU_FONT，再从生成脚本重建。
+> 本页为完整包使用手册。文中的离线页面、BLEND 和 GLB 随[完整包](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip)提供。仅克隆源码时，请先设置本机中文字体 AHU_FONT，再从生成脚本重建。
 
-解压后双击[开始浏览（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip)，或将单文件 [Tongling.html（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) 用新版 Chrome、Edge 打开。支持离线查看，推荐启用硬件加速。从正门向内看，书形雕塑和科技楼位于广场中轴上。选择“体育馆”可查看曲面挑檐和玻璃带。
+解压后双击[开始浏览（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip)，或将单文件 [Tongling.html（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) 用新版 Chrome、Edge 打开。支持离线查看，推荐启用硬件加速。从正门向内看，书形雕塑和科技楼位于广场中轴上。选择“体育馆”可查看曲面挑檐和玻璃带。
 
-![主视图](review/02_viewer.jpg)
+## 辅仁图书馆
+
+[直接到馆前（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [仅下载图书馆与前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb) · [复原依据与近景](review/furen/README.md)
+
+![图书馆正立面](review/furen/辅仁图书馆_4K.jpg)
+
+学校校园风景栏目作“辅仁图书馆”，馆前题字作“辅礽图书馆”。按 F 搜索两个名称均可打开同一座建筑。选中后点“漫游”可从馆前出发。原校园入口、编号和其他楼体仍然保留。随包影片录制于补模之前。
 
 ## 覆盖范围
 
-学院路 601 号本部。校界来自 OSM，校内依据 Overture 建筑候选面、Copernicus 卫星影像和学校照片推定。10 个建筑组包含未核实的北区候选体量。道路、楼位、轮廓和高度均须复测。请把此模型用于校园辨识和展示，避免作为实地导航或施工底图。 本轮包含 16 个可查询对象和 311 个乔木实例及 3 株单独建模的棕榈。建筑分级只代表制作细节，不等同于空间精度。校内地物数不代表校方公布的建筑或设施总数。
+学院路 601 号本部。保留 OSM 历史校界。北侧图书馆及前场按学校总平面图补入，其余区域依据 Overture 建筑候选面、Copernicus 卫星影像和学校照片推定。11 个建筑组包含未核实的北区候选体量。道路、楼位、轮廓和高度均须复测。请把此模型用于校园辨识和展示，避免作为实地导航或施工底图。 本轮包含 17 个可查询对象和 331 个乔木实例及 3 株单独建模的棕榈。建筑分级只代表制作细节，不等同于空间精度。校内地物数不代表校方公布的建筑或设施总数。
 
 | 内容 | 文件 |
 |---|---|
 | 依据和取舍 | [委托提示词](../铜陵市第一中学-三维建模工程提示词.md) · [来源登记](data/references/README.md) · [底图与证据](data/gis/README.md) |
 | 核对与交互 | [总图](review/01_plan.png) · [资产清单](data/metadata/assets.csv) · [查看器操作](viewer/README.md) |
-| 模型 | [主场景（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) · [体块白模（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) · [核心地标（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) · [运动场组（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) |
-| 编辑 | [Blender 工程（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip) · [地标参数](data/buildings/architecture.json) · [场景参数](data/metadata/settings.json) · [材质](assets/materials/palette.json) |
+| 模型 | [主场景（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [体块白模（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [核心地标（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [运动场组（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) |
+| 编辑 | [Blender 工程（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [地标参数](data/buildings/architecture.json) · [图书馆参数](data/buildings/furen.json) · [场景参数](data/metadata/settings.json) · [材质](assets/materials/palette.json) |
 | 验收 | [检查记录](review/验收记录.md) · [投影叠合](review/16_projection.svg) · [视频与封面](../发布说明.md) |
 
-模型在局部 ENU 米制坐标中工作，X 东、Y 北、Z 上。导出 GLB 为 X、Z、−Y，Blender 导入后恢复 Z 朝上。对象编号与节点名前缀一致。独立 GLB 包含网格与材质，水面、天空、屏幕空间阴影和锐化属于查看器效果，通用模型软件中会有差异。Blender 工程有 10 台相机，采用 4K 输出设置，图像已嵌入。
+模型在局部 ENU 米制坐标中工作，X 东、Y 北、Z 上。导出 GLB 为 X、Z、−Y，Blender 导入后恢复 Z 朝上。对象编号与节点名前缀一致。独立 GLB 包含网格与材质，水面、天空、屏幕空间阴影和锐化属于查看器效果，通用模型软件中会有差异。Blender 工程有 11 台相机，采用 4K 输出设置，图像已嵌入。
 
 ## 本地复现
 
@@ -26,15 +32,20 @@
 
 ```sh
 python -m pip install -r requirements.txt
+python data/gis/furen_fit.py
+python data/gis/prepare_gis.py
 python data/gis/check_gis.py
 python scripts/draw_plan.py
 python scripts/build_campus.py
 python scripts/footprint_check.py
+python scripts/check_furen.py
 python scripts/standalone.py
 blender -b --factory-startup -P scripts/blender_scene.py
 python scripts/verify_offline.py
 python scripts/verify_assets.py
-python scripts/verify_web.py uhd bench fast shots
+python scripts/verify_furen.py --uhd
+python scripts/verify_web.py library4k uhd shots
+python scripts/verify_web.py bench fast
 ```
 
 在 Windows 上用 Blender 4.5.9 LTS 测试，也可在独立的 Python 3.11 中安装 bpy==4.5.9、numpy==1.26.4 后运行 `python -I scripts/blender_scene.py`。模型校验可用 Node.js，先 `npm install --no-save gltf-validator@2.0.0-dev.3.10`，再 `node scripts/validate_glb.cjs`。调试查看器可运行 `python -m http.server 8000 --bind 127.0.0.1`，访问 [本机页面](http://127.0.0.1:8000/viewer/)。

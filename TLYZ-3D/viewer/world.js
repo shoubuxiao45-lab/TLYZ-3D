@@ -60,6 +60,7 @@ function makeWater(g) {
 function objectId(node, ids) {
   while(node) {
     const s=node.name.split('__')[0];
+    if (s==='FURENPLAZA' && ids.has('TL015')) return 'TL015';
     if (ids.has(s) || s==='VEG') return s;
     node=node.parent;
   }
@@ -119,7 +120,9 @@ export function compileCampus(raw, cfg, sky, anisotropy) {
       }
     } else {
       const group=assets.get(id);
-      const tile=group?.level==='C' && group.bounds ? [Math.floor(group.position[0]/315),Math.floor(group.position[1]/315)].join(':'):'';
+      // Separate the north campus batches. These are completely outside many
+      // ground-level views and can now be rejected without touching shared geometry.
+      const tile=id==='TL015'?'library':group?.level==='C' && group.bounds ? [Math.floor(group.position[0]/315),Math.floor(group.position[1]/315)].join(':'):'';
       const key=[m.uuid,tile,Boolean(g.index),Object.keys(g.attributes).sort().join(',')].join('|');
       if (!statics.has(key)) statics.set(key,[]);
       statics.get(key).push({node,id});
@@ -157,6 +160,9 @@ export function compileCampus(raw, cfg, sky, anisotropy) {
     const all=shadows || mirror?.visible;
     cam.updateMatrixWorld();
     clip.setFromProjectionMatrix(vp.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));
+    for(const {mesh,box} of north){
+      mesh.visible=all || clip.intersectsBox(box);
+    }
     for(const m of instances){
       const {original,bounds,switchFrom,useLow,far}=m.userData;
       if(all && m.count===bounds.length && switchFrom===bounds.length)continue;
@@ -166,7 +172,7 @@ export function compileCampus(raw, cfg, sky, anisotropy) {
       for(let i=0;i<bounds.length;i++){
         if(i>=switchFrom){
           const dx=cam.position.x-original[i*16+12], dz=cam.position.z-original[i*16+14];
-          const cutoff=scale*(far[i]?91:110);
+          const cutoff=scale*(far[i]?58:69);
           far[i]=+(walk && dx*dx+dz*dz>cutoff*cutoff);
           if(Boolean(far[i])!==useLow)continue;
         }
@@ -180,6 +186,7 @@ export function compileCampus(raw, cfg, sky, anisotropy) {
       if(changed)m.instanceMatrix.needsUpdate=true;
     }
   }
+  const north=[];
   let mirror=null;
   for(const group of statics.values()) {
     const mat=group[0].node.material;
@@ -196,6 +203,10 @@ export function compileCampus(raw, cfg, sky, anisotropy) {
     if(geos.length>1) geos.forEach(o=>o.dispose());
     extraGeom.add(g);
     const mesh=new T.Mesh(g,mat);
+    if(group[0].id==='TL015'){
+      g.computeBoundingBox();
+      north.push({mesh,box:g.boundingBox});
+    }
     mesh.userData.intervals=intervals;
     batch(mesh);
     const pass=distanceLod(mesh,assets);

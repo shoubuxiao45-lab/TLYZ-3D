@@ -8,7 +8,7 @@ export function createFinish(renderer){
   const uni={
     beauty:{value:null},depthField:{value:null},pixel:{value:new T.Vector2()},
     plane:{value:new T.Vector2()}, focal:{value:1},sharp:{value:.7}, exposure:{value:1},
-    aoStrength:{value:.85}
+    onFoot:{value:0},aoStrength:{value:.85}
   };
   const mat=new T.ShaderMaterial({
     uniforms:uni,depthTest:false,depthWrite:false,toneMapped:false,
@@ -17,7 +17,7 @@ export function createFinish(renderer){
     varying vec2 coord;
     uniform vec2 pixel,plane;
     uniform sampler2D beauty,depthField;
-    uniform float focal,sharp,exposure,aoStrength;
+    uniform float focal,sharp,exposure,aoStrength,onFoot;
     float dist(vec2 q){
        float raw=texture2D(depthField,q).x;
        return plane.x*plane.y/max(.00001,plane.y+(plane.x-plane.y)*raw);
@@ -47,7 +47,11 @@ export function createFinish(renderer){
       float gain=sharp*(.29+.71*(1.-smoothstep(.095,.52,high-low)));
       float edge=(l-(a+b+c+d)*.25)*gain;
       float soft=clamp(l+edge,low-.019,high+.019)-l;
-      mid=max(vec3(0.),mid+soft);
+      float contrast=high-low;
+      float aa=onFoot*smoothstep(.115,.35,contrast);
+      float direction=abs(a-b)-abs(c-d);
+      float along=direction>0.?(c+d)*.5:(a+b)*.5;
+      mid=max(vec3(0.),mid+mix(soft,(along-l)*.38,aa));
       float ao=0.;
       if(z<640.&&aoStrength>0.){
         float metres=max(.095,min(1.15,z*7.5/focal));
@@ -70,21 +74,25 @@ export function createFinish(renderer){
   const supported=renderer.extensions.has('EXT_color_buffer_float');
   const pipeline={
     enabled:supported,supported,amount:.72,
-    draw(scene,cam){
+    draw(scene,cam,walking=false){
       renderer.info.reset();
       if(!pipeline.enabled||!supported){renderer.render(scene,cam);return;}
       renderer.getDrawingBufferSize(dims);
       const w=dims.x,h=dims.y;
-      if(!target||target.width!==w||target.height!==h){
+      // Native resolution while walking. Use single-sample HDR and a
+      // contrast-limited edge filter in motion, 4x MSAA for fixed views.
+      const samples=walking?0:Math.min(renderer.capabilities.maxSamples,4);
+      if(!target||target.width!==w||target.height!==h||target.samples!==samples){
         target?.dispose();
         target=new T.WebGLRenderTarget(w,h,{
-          type:T.HalfFloatType,samples:Math.min(renderer.capabilities.maxSamples,4),
+          type:T.HalfFloatType,samples,
           minFilter:T.NearestFilter,magFilter:T.NearestFilter,
           depthBuffer:true,depthTexture:new T.DepthTexture(w,h,T.UnsignedIntType)});
         uni.beauty.value=target.texture;uni.depthField.value=target.depthTexture;
         uni.pixel.value.set(1/w,1/h);
       }
       uni.plane.value.set(cam.near,cam.far);
+      uni.onFoot.value=walking?1:0;
       uni.sharp.value=pipeline.amount;
       uni.exposure.value=renderer.toneMappingExposure;
       uni.focal.value=h*.5*cam.projectionMatrix.elements[5];

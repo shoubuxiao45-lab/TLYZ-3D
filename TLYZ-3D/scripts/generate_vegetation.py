@@ -268,7 +268,7 @@ def campus_trees(m,d):
             if abs(v)<(14 if j==0 else 25):continue
             put(u+limits['slope']*v+rng.uniform(-.95,.95),v,.94,abs(v)<47,.032)
     # Restrict supporting trees to the campus edge and verges visible in the aerial view.
-    mask=unary_union([d['built'].buffer(3.33,quad_segs=3),d['field'].buffer(1.5),
+    mask=unary_union([d['libraryPlaza'].buffer(3),local(d,box(98,144,210,181)),d['built'].buffer(3.33,quad_segs=3),d['field'].buffer(1.5),
         d['stand'].buffer(1.4),d['routes'].buffer(.95),d['paving'].buffer(1.2),
         local(d,box(-22,-25,98,41)),local(d,box(23,-78,66,-47)),
         local(d,box(16,-128,68,-80)),local(d,box(95,-32,118,32))])
@@ -287,4 +287,13 @@ def campus_trees(m,d):
             if any((u-i)**2+(v-j)**2<5.9**2 for i,j in sites):continue
             sites.append((u,v))
             emit(u,v,params['backgroundScale']*rng.uniform(.81,1.1),False,False,-.055)
+    # Framing trees outside the platform. Avoid the CAD footprint and plaza.
+    import furen
+    lib=furen.config()
+    for x,y,k in [(19,10.6,.78),(25.2,10.7,.9),(33.5,11.5,1.08),(42.6,11.8,1.13),(48.8,3.8,.94),(48.8,-4.8,.91),(48.8,-14,.89)]:
+        u,v=uvpoint(d, furen.uv_point(lib,(x,y,0))[:2])
+        pt=Point(u,v)
+        if not outer.covers(pt) or d['built'].distance(pt)<3.45 or any((u-i)**2+(v-j)**2<4.65**2 for i,j in sites):continue
+        sites.append((u,v))
+        emit(u,v,k,True,False,-.055)
     m.stats.update(palms=len(params['palms']),tree_locations='影像分区内程序化示意')

@@ -59,10 +59,16 @@ def setup_collection_tree(scene, meta, expected):
     for obj in imported:
         key = obj.name.partition("__")[0]
         obj["asset_id"] = key
-        if key.startswith(("TL", "OSM")):
+        if key=="FURENPLAZA":
+            if key not in sub:sub[key]=collection(groups[0],"TL015  馆前广场与下沉庭院")
+            target=sub[key]
+            if "TL015" in pivots:
+                obj.parent=pivots["TL015"]
+                obj.matrix_parent_inverse=Matrix.Translation(-pivots["TL015"].location)
+        elif key.startswith(("TL", "OSM")):
             if key not in sub:
                 label = key + "  " + names.get(key, "")
-                sub[key] = collection(groups[0 if key in ("TL001","TL002","TL003","TL004") or key.startswith("TL1") else 1], label)
+                sub[key] = collection(groups[0 if key in ("TL001","TL002","TL003","TL004","TL015") or key.startswith("TL1") else 1], label)
                 if key in expected:
                     lo, hi = np.array(expected[key])
                     centre = (lo + hi)*.5
@@ -114,7 +120,7 @@ def cameras(scene, group, meta):
 
     scene.camera = make("CAM_01  正门向内", meta["camera"], meta["target"])
     for item in meta["assets"]:
-        if item["id"] in ("TL002","TL003","TL004","TL007","TL101","TL102","TL103") and item.get("camera") and item.get("target"):
+        if item["id"] in ("TL002","TL003","TL004","TL015","TL007","TL101","TL102","TL103") and item.get("camera") and item.get("target"):
             make("CAM_" + item["id"][2:] + "  " + item["name"], item["camera"], item["target"])
     center = meta["center"]
     make("CAM_90  校园鸟瞰", meta["overview"], center)

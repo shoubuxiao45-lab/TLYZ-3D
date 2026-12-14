@@ -28,7 +28,10 @@ def layout(d):
     d['field']=Polygon(sport['points'])
     ctr=uvpoint(d,sport['center_uv'])
     d['stand']=pose(box(-55,-37,-45.6,37),ctr,math.radians(sport['angle_deg']))
-    d['floor']=unary_union([poly(r) for r in d['squares']]+[
+    import furen as f, furen_court as fc
+    d['libraryPlaza']=local(d,f.uv_geometry(f.config(),fc.plaza()))
+    d['pit']=local(d,f.uv_geometry(f.config(),fc.pit()))
+    d['floor']=unary_union([poly(r) for r in d['squares'] if r['id']!='TL-S03']+[
         local(d,box(0,-14.51,16.01,14.51)),local(d,box(16,-15.05,109,15.05)),
         local(d,box(35,-132,65,-74)),local(d,box(100,-27,113,26))
     ]).difference(d['built'])
@@ -41,7 +44,7 @@ def layout(d):
     p=read('data/buildings/architecture.json')['science']
     steps=local(d,box(sc[0]-6.29*p['depth']/48, sc[1]-.401*p['width'],
                       sc[0]+.01, sc[1]+.401*p['width']))
-    d['routes']=paths=paths.difference(steps)
+    d['routes']=paths=paths.difference(steps).difference(d['libraryPlaza'])
     d['paving']=d['floor'].difference(poly(d['green'][3]))
     d['greens']={r['id']:poly(r).difference(paths) for r in d['green']}
     return d
@@ -287,8 +290,15 @@ def make(m,d,white=False):
     site=m.part('SITE');sq=m.part('TL101');field=m.part('TL102');book=m.part('TL103')
     north=m.part('TL104');rotary=m.part('TL105')
     a=angle(d)
-    site.slab(box(-800,-800,800,800),-1.05,-1.05,'base')
-    site.slab(d['site'],-1.08,-.055,'grey' if white else 'campus','stone')
+    import furen as f, furen_court as fc
+    cfg=f.config()
+    temp=Part('court_local')
+    fc.make(temp,f.footprint(),white)
+    forecourt=m.part('FURENPLAZA').place(uvpoint(d,cfg['door_uv']),a+math.radians(cfg['angle_uv_deg']))
+    f.copy_local(forecourt,temp,cfg,white)
+    forecourt.place()
+    site.slab(box(-800,-800,800,800).difference(d['pit']),-1.05,-1.05,'base')
+    site.slab(d['site'].difference(d['pit']),-1.08,-.055,'grey' if white else 'campus','stone')
     site.slab(d['street'],-1.07,.032,'paver','stone')
     site.slab(d['asphalt'],.032,.048,'road')
     campus_paths=d['routes'].difference(d['floor'])

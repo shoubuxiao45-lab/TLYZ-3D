@@ -44,15 +44,27 @@ function frameSize() {
 }
 function setFov(value) {
   targetFov=value;
-  const compact=cam.aspect<1.1 && mode!=='walk' && !app.classList.contains('uiHidden');
+  const showUI=!app.classList.contains('uiHidden');
+  const library=selected?.id==='TL015' && mode==='orbit' && showUI;
+  const compact=cam.aspect<1.1 && mode!=='walk' && showUI;
   cam.fov=compact?Math.min(94,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(value/2))*1.1/cam.aspect))):value;
-  if(selected?.id==='TL003' && !isolated && innerWidth>650 && !app.classList.contains('uiHidden')){
+  if(library && innerWidth<=650 && innerHeight>540){
+    // The phone's details card sits under the model. Fit the saved view into
+    // the clear strip between it and the top controls, including the court.
+    const top=$('sources').getBoundingClientRect().bottom+8;
+    const bottom=$('details').getBoundingClientRect().top-8;
+    const factor=Math.max((isolated?16/9:1.35)/cam.aspect,innerHeight/Math.max(100,bottom-top));
+    cam.fov=Math.min(132,T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(value/2))*factor)));
+    cam.setViewOffset(innerWidth,innerHeight,0,(innerHeight-top-bottom)/2,innerWidth,innerHeight);
+  }else if((library || (selected?.id==='TL003' && !isolated)) && innerWidth>650 && showUI){
     // Keep the vertical lettering clear of the information panel. The saved
     // camera is restored exactly when capturing a view without the interface.
-    const space=Math.min(innerWidth*.27,345);
-    cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(value*.5))*innerWidth/(innerWidth-space)));
+    const space=library?$('details').getBoundingClientRect().right+14:Math.min(innerWidth*.27,345);
+    const width=innerWidth-space;
+    const scale=library?Math.max(1,(isolated?16/9:1.4)*innerHeight/width):innerWidth/width;
+    cam.fov=T.MathUtils.radToDeg(2*Math.atan(Math.tan(T.MathUtils.degToRad(value*.5))*scale));
     cam.setViewOffset(innerWidth,innerHeight,-space*.53,0,innerWidth,innerHeight);
-  }else if(isolated && !app.classList.contains('uiHidden')){
+  }else if(isolated && showUI){
     const shift=innerWidth>650?Math.min(122,innerWidth*.10):0;
     cam.setViewOffset(innerWidth,innerHeight,-shift,innerWidth>650?8:55,innerWidth,innerHeight);
   }else cam.clearViewOffset();
@@ -96,6 +108,7 @@ function closeIndex() {
 function closeDetails(){
   $('details').hidden=true; selected=null;
   if(isolated){campus.isolate(null);isolated=null;refreshLight=true;}
+  syncPlace();
   if(cam)setFov(targetFov);
 }
 function reset(){
@@ -119,11 +132,12 @@ function walkLook(){
   cam.updateMatrixWorld();
 }
 function walk() {
+  const origin=selected?.walkCamera ? selected : cfg;
   reset();selectMode('walk');
-  const start=world(cfg.walkCamera||cfg.camera);
-  start.y=cfg.walkCamera?start.y:1.75;
-  const look=world(cfg.walkTarget||cfg.target);
-  if(!cfg.walkTarget)look.y=start.y;
+  const start=world(origin.walkCamera||cfg.camera);
+  start.y=origin.walkCamera?start.y:1.75;
+  const look=world(origin.walkTarget||cfg.target);
+  if(!origin.walkTarget)look.y=start.y;
   const dir=look.sub(start).normalize();
   yaw=Math.atan2(-dir.x,-dir.z); pitch=Math.asin(T.MathUtils.clamp(dir.y,-.96,.96));
   cam.position.copy(start); walkLook();
@@ -167,6 +181,7 @@ function clay(enable){
 }
 function details(a) {
   selected=a;
+  syncPlace(a.id);
   closeIndex();$('details').hidden=false;
   $('assetTitle').textContent=a.name;
   $('assetId').textContent=a.id;
@@ -187,14 +202,17 @@ function focus(id,alone=false,animate=false) {
   if(!campus.isolate(alone?id:null))return false;
   isolated=alone?id:null;
   details(a);
-  setFov(targetFov);
-  const t=world(a.target||a.position||cfg.target);
-  let p=world(a.camera||cfg.camera);
-  if(!a.camera && a.bounds){
+  const customSolo=alone && a.soloCamera && a.soloTarget;
+  setFov((customSolo && a.soloFov)||a.fov||cfg.fov||50);
+  // Supplied ENU pairs frame asymmetric landmarks and sunken forecourts
+  // more accurately than recentering on a rectangular plan envelope.
+  const t=world(customSolo?a.soloTarget:(a.target||a.position||cfg.target));
+  let p=world(customSolo?a.soloCamera:(a.camera||cfg.camera));
+  if(!customSolo && !a.camera && a.bounds){
     const [x,y,X,Y]=a.bounds;
     p=t.clone().add(new T.Vector3(.4,.68,1).multiplyScalar(Math.max(15,Math.hypot(X-x,Y-y))));
   }
-  if(alone && a.bounds) {
+  if(alone && !customSolo && a.bounds) {
     const [x,y,X,Y]=a.bounds;
     const center=new T.Vector3((X+x)/2,t.y,-(Y+y)/2);
     const v=p.clone().sub(t);
@@ -204,20 +222,69 @@ function focus(id,alone=false,animate=false) {
   }
   position(p,t,animate); refreshLight=true;return true;
 }
+// A fragment is a stable asset ID. It works for file: URLs as well as the
+// served viewer. Updating the address must not navigate or re-load the GLB.
+function syncPlace(id) {
+  if(!cfg || configs.length!==1)return;
+  $('scenes').value=id||cfg.id;
+  if(!api.ready)return;
+  const hash=id?'#'+id:'';
+  if(location.hash===hash)return;
+  const url=new URL(location.href);
+  url.hash=hash;
+  try{history.replaceState(history.state,'',url);}
+  catch{/* Some embedded file viewers disallow History API updates. */}
+}
+function visitFragment() {
+  if(!location.hash){home();return;}
+  const id=location.hash.slice(1).toUpperCase();
+  if(campus.assets.has(id) && campus.hasId(id)){focus(id);return;}
+  home();
+  toast('未找到对应的校园地点，可按 F 搜索');
+}
+function placeGroups(rows) {
+  return [
+    ['重点地标',rows.filter(a=>a.priority)],
+    ['其他地点',rows.filter(a=>!a.priority)]
+  ];
+}
+function configureSwitcher() {
+  const menu=$('scenes');
+  if(configs.length>1){menu.value=cfg.id;return;}
+  // The single-campus viewer uses the existing scene selector for quick
+  // landmark access. No duplicate entries are added to the search index.
+  menu.setAttribute('aria-label','选择校园地点');
+  menu.replaceChildren(new Option(cfg.title,cfg.id));
+  for(const [label,items] of placeGroups(cfg.assets)){
+    if(!items.length)continue;
+    const group=document.createElement('optgroup');
+    group.label=label;
+    for(const item of items)group.append(new Option(item.name,item.id));
+    menu.append(group);
+  }
+  menu.disabled=!cfg.assets.length;
+}
+const searchKey=value=>String(value).normalize('NFKC').toLowerCase().replace(/[\s_-]+/g,'');
+function searchPlaces(query='') {
+  const q=searchKey(query);
+  return (cfg?.assets||[]).filter(a=>{
+    const names=[a.name,a.id,a.anchor||''].concat(a.aliases||[]);
+    if(a.id==='TL015')names.push('輔仁圖書館','Furen Library','fu ren tu shu guan','frtsg');
+    return names.some(name=>searchKey(name).includes(q));
+  });
+}
 function populate(query='') {
   const list=$('placeList');
   list.replaceChildren();
-  const q=query.toLowerCase().trim();
-  const rows=cfg.assets.filter(a=>(a.name+' '+a.id).toLowerCase().includes(q));
-  for(const priority of [true,false]) {
-    const group=rows.filter(a=>!!a.priority===priority);
+  const rows=searchPlaces(query);
+  for(const [label,group] of placeGroups(rows)) {
     if(!group.length)continue;
     const heading=document.createElement('small');
-    heading.textContent=(priority?'重点地标':'其他地点')+'　'+group.length;
+    heading.textContent=label+'　'+group.length;
     list.append(heading);
     for(const a of group) {
       const b=document.createElement('button');
-      b.innerHTML='<i>'+icon(priority?'pin':'cube')+'</i><span></span><code></code>';
+      b.innerHTML='<i>'+icon(a.priority?'pin':'cube')+'</i><span></span><code></code>';
       b.querySelector('span').textContent=a.name;
       b.querySelector('code').textContent=a.id;
       b.addEventListener('click',()=>focus(a.id,false,true));
@@ -263,12 +330,14 @@ async function loadScene(id) {
   controls.maxDistance=Math.max(150,cfg.extent*2.8);
   controls.cursor.copy(world(cfg.center||cfg.target));controls.maxTargetRadius=cfg.extent;
   cam.far=Math.max(1000,cfg.extent*5.6);
-  $('scenes').value=cfg.id;
+  configureSwitcher();
   $('subtitle').textContent=cfg.subtitle||'局部模型 · 尺寸待核实';
   $('sourceNote').textContent=$('subtitle').textContent+'。点击各地点查看资料出处与估计范围。漫游采用简化碰撞，视点高度固定。';
   $('orient').textContent=(cfg.north??cfg===configs[0])?'N':'前';
   $('index').disabled=!cfg.assets.length;
-  home();clay(white);
+  if(configs.length===1)visitFragment();
+  else home();
+  clay(white);
   $('loadText').textContent='正在准备渲染';
   $('loadHint').textContent='正在创建光照、阴影与贴图';
   draw(performance.now());
@@ -303,7 +372,7 @@ function draw(time) {
   // With opaque surfaces in place, early depth rejection avoids shading hidden sky.
   scene.userData.skyMesh.renderOrder=mode==='walk'?2000:-2000;
   scene.userData.skyMesh.material.depthTest=mode==='walk';
-  finish.draw(scene,cam);
+  finish.draw(scene,cam,mode==='walk');
 }
 function loop(time){if(!benchmarkActive)draw(time); requestAnimationFrame(loop);}
 function attach() {
@@ -366,14 +435,29 @@ function attach() {
     const fn={KeyO:orbit,KeyH:()=>home(true),KeyT:()=>overview(true),KeyF:openIndex,KeyW:walk,KeyB:()=>clay(!white),Slash:()=>$('guidePanel').showModal()}[e.code];
     if(fn){e.preventDefault();fn();}
   });
-  $('scenes').onchange=e=>loadScene(e.target.value).catch(fail);
+  $('scenes').onchange=e=>{
+    if(!api.ready)return;
+    const id=e.target.value;
+    if(configs.length>1)loadScene(id).catch(fail);
+    else if(id===cfg.id)home(true);
+    else if(campus.assets.has(id))focus(id,false,true);
+  };
+  window.addEventListener('hashchange',()=>{
+    if(api.ready && configs.length===1)visitFragment();
+  });
   $('quality').onchange=()=>quality($('quality').value);
   bind('orbit',orbit);bind('walk',walk);bind('sky',()=>overview(true));
   bind('home',()=>home(true));bind('north',north);
   bind('plus',()=>zoom(.72));bind('minus',()=>zoom(1/.72));
   bind('pbr',()=>clay(false));bind('clay',()=>clay(true));
   bind('help',()=>$('guidePanel').showModal());bind('index',openIndex);bind('closePlaces',closeIndex);
+  $('search').placeholder='查名称、别名或编号';
   $('search').oninput=e=>populate(e.target.value);
+  $('search').onkeydown=e=>{
+    if(e.key!=='Enter'||e.isComposing)return;
+    const matches=$('placeList').querySelectorAll('button');
+    if(matches.length===1){e.preventDefault();matches[0].click();}
+  };
   bind('close',closeDetails);
   bind('focus',()=>focus(selected.id,!!isolated,true));
   bind('isolate',()=>focus(selected.id,!isolated,false));
@@ -440,11 +524,12 @@ async function benchmark(seconds=60){
 }
 const api=window.campusQA={
   quality,ready:false,scene:loadScene,home:()=>home(),overview:()=>overview(),focus:(id,alone=false)=>focus(id,alone),
+  search:query=>searchPlaces(query).map(({id,name})=>({id,name})),
   walk,white:clay,ui:setUi,info,benchmark,
   view(p,t,fov=cfg.fov||50){selectMode('orbit');setFov(fov);position(world(p),world(t));},
 };
 async function start(){
-  renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance',alpha:false});
+  renderer=new T.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false});
   renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.02;
   renderer.outputColorSpace=T.SRGBColorSpace;
   scene=new T.Scene();

@@ -3,18 +3,19 @@
   "note": "GLB 导入 Blender 并保存、再打开后的 ENU 世界坐标包围盒对照。仅验证数据转换，无法反映实地测量精度。",
   "blender": "4.5.9 LTS",
   "scene": "scene/Tongling.blend",
-  "scene_bytes": 21796873,
-  "meshes": 200,
-  "mesh_nodes": 1420,
-  "triangles_including_instances": 460884,
-  "materials": 54,
-  "packed_images": 26,
+  "scene_bytes": 25538973,
+  "meshes": 244,
+  "mesh_nodes": 1544,
+  "triangles_including_instances": 550869,
+  "materials": 67,
+  "packed_images": 29,
   "missing_images": [],
   "cameras": [
     "CAM_01  正门向内",
     "CAM_002  科技楼",
     "CAM_003  逸夫楼",
     "CAM_004  体育馆",
+    "CAM_015  辅仁图书馆",
     "CAM_101  一中广场",
     "CAM_102  一中运动场",
     "CAM_103  书形雕塑",
@@ -24,7 +25,7 @@
   ],
   "threshold_pct": 0.5,
   "position_threshold_m": 0.01,
-  "reference_count": 16,
+  "reference_count": 17,
   "max_dimension_delta_pct": 6.29e-05,
   "max_bound_delta_m": 9e-06,
   "objects": {
@@ -259,6 +260,27 @@
       ],
       "max_bound_delta_m": 6.4e-06
     },
+    "TL015": {
+      "pass": true,
+      "bounds_m": [
+        [
+          128.861633,
+          152.392319,
+          -0.042
+        ],
+        [
+          202.161942,
+          189.235001,
+          16.200001
+        ]
+      ],
+      "dimension_delta_pct": [
+        2.4e-06,
+        2.2e-05,
+        4.7e-06
+      ],
+      "max_bound_delta_m": 8.7e-06
+    },
     "TL101": {
       "pass": true,
       "bounds_m": [
@@ -366,7 +388,7 @@
     }
   },
   "generated_sha256": {
-    "Tongling.blend": "9108be4b1cfb912288b7e53f3c9cf61274a0951993e70c248fda990861d953fc"
+    "Tongling.blend": "db501bdc379a74a469e188d64a1e3d5c44921677c69dc2d490c8525d56d03a78"
   },
   "distribution_note": "公开副本把 Blender 内的工作目录记录改为相对路径。包围盒与网格检查针对同一几何，文件摘要使用发布副本。"
 }

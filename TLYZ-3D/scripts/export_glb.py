@@ -28,6 +28,12 @@ def textures():
         if key=='leaves':a=9*n1+21*n2+22*n3+13*fine;tint=11*n2
         if key=='plaster':a=3*n1+2*n2+3*n3+5*fine
         if key=='tile':a=2*n1+2.5*n2+2.5*fine-29*grid(128,64,0)
+        if key=='yzbrick':
+            # Running bond, eight 256 mm bricks per tile and 32 courses per tile.
+            q=(x+64*(y//32))%1024
+            mortar=((y%32<3)|(q%128<3))
+            shade=rng.normal(0,7,(32,8))[y//32,q//128]
+            a=3*n1+4*n2+4*n3+5*fine+shade-56*mortar
         if key=='wood':a=6*n1+4*n2+9*noise(140)[y//8,x]+6*fine
         if key=='asphalt':a=4*n1+5*n2+6*n3+14*fine
         if key=='pavers':a=2*n1+3*n2+4*n3+6*fine-61*grid(128,64,64)-12*grid(128,64,64).take(np.arange(size)-1,axis=0)+rng.normal(0,5.5,(16,8))[y//64,(x+64*(y//64))%1024//128]

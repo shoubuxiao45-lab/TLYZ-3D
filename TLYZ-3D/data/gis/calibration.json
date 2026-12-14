@@ -70,6 +70,55 @@
       "image": "https://www.tlyz.net/ueditor/net/upload/image/20240613/6385387150860620005930189.png",
       "sha256": "d445c70a474187d07757468ff0dd901d9c56f18e4c03d077f1f22ecdf955852d",
       "use": "校方公开资料，仅用于外观和空间关系比对。未附原图。"
+    },
+    "P3172": {
+      "title": "辅礽图书馆 尽显读书风，第 1 幅插图",
+      "page": "https://www.tlyz.net/article?id=3172",
+      "image": "https://www.tlyz.net/ueditor/net/upload/image/20230328/6381558525822040006420258.jpg",
+      "sha256": "10ff9d42797d305e2bb0e47ad16422d608b4490aff5a5ead99e8a6632329f57b",
+      "use": "校方公开资料。开馆与馆内空间。未附原图。"
+    },
+    "P3177": {
+      "title": "美育中心揭牌仪式，第 3 幅插图",
+      "page": "https://www.tlyz.net/article?id=3177",
+      "image": "https://www.tlyz.net/ueditor/net/upload/image/20230331/6381585518960680009857062.jpg",
+      "sha256": "15e23cc72fd90c3b145634a1eb8ffbfa66216c20ea0b62c0597d5770839d856b",
+      "use": "校方公开资料。弧形红砖拱廊、浅色线脚、深色坡屋顶和广场导向牌。未附原图。"
+    },
+    "P3177-14": {
+      "title": "美育中心揭牌仪式，第 14 幅插图",
+      "page": "https://www.tlyz.net/article?id=3177",
+      "image": "https://www.tlyz.net/ueditor/net/upload/image/20230330/6381581698420840003763834.jpg",
+      "sha256": "46600688c17acfa9fafde366abbf65bfe3c6e1bdf80fe4f45816794aa8177aa1",
+      "use": "校方公开资料。下沉庭院、沿墙窗列及栏杆。未附原图。"
+    },
+    "P3184": {
+      "title": "学生活动中心揭牌仪式，第 3 幅插图",
+      "page": "https://www.tlyz.net/article?id=3184",
+      "image": "https://www.tlyz.net/ueditor/net/upload/image/20230411/6381679806834880002590901.jpg",
+      "sha256": "9ecffc83b399da1f5ac42f417f4b106233b2797f54e1aa0839999a549615dfd2",
+      "use": "校方公开资料。下沉庭院、外梯及建筑之间的相对关系。未附原图。"
+    },
+    "P5543": {
+      "title": "辅仁图书馆",
+      "page": "https://www.tlyz.net/index/index/article?id=5543",
+      "image": "https://www.tlyz.net/uploads/20250305/bcadc93f97022fcf9297aee401b443cc.jpg",
+      "sha256": "f946635d10547d768eb1073de31c32f2fe8fb2b70bb0257be9fae3fbd809f98b",
+      "use": "校方公开资料。校方校园风景栏目原题。照片上的红底金字展牌作“辅礽图书馆”。未附原图。"
+    },
+    "P6689": {
+      "title": "“迎中秋”图书馆志愿服务活动，第 1 幅拼图左上角",
+      "page": "https://www.tlyz.net/article?id=6689",
+      "image": "https://www.tlyz.net/uploads/20260915/8bef4f73e9709fc37b9fc95321017796.jpg",
+      "sha256": "00e95b79bf0fed7a085e1e4b5892de2278af917867ef190f37928ec37641120f",
+      "use": "校方公开资料。图书馆正立面、横排题字、三拱入口、三层竖窗、坡屋顶及左侧低翼。未附原图。"
+    },
+    "P6689-3": {
+      "title": "“迎中秋”图书馆志愿服务活动，第 3 幅插图",
+      "page": "https://www.tlyz.net/article?id=6689",
+      "image": "https://www.tlyz.net/uploads/20260915/d22d7a5b05b192d5a17642f5188584a4.jpg",
+      "sha256": "bd56eb0a4d326a96ab00475b3f8e6a984ef26d66e276eb181ee31e3008a68bb3",
+      "use": "校方公开资料。主拱门黑色玻璃窗格、红砖面、浅色饰面和柱脚。未附原图。"
     }
   },
   "satellite": {
@@ -797,5 +846,44 @@
       }
     ],
     "use": "斜视照片的粗略平面交叉检查，依赖已假设的立面宽度和轴向距离。门区、科技楼角点参与构造，不能用作独立误差验证。未校正镜头、地坪及建筑高度。"
+  },
+  "site_plans": {
+    "D3798": {
+      "page": "https://www.tlyz.net/article?id=3798",
+      "supplement": "https://www.tlyz.net/article?id=3778",
+      "archive_sha256": "3557633c14474df3b223b0ad67c85fb51e9a471db632c8ec2c36f23aa273415d",
+      "drawing_sha256": "cfbc4fe17428d9c6e6d7dfe22b3cf75ac803a3a988c53a1435b4ed2a4a38d9dc",
+      "scope": "仅据学校公开总平面图核对图书馆地上轮廓、台阶、两处下沉广场和相对位置，未附原图。图块 1 为主体。格式转换有告警，针对图书馆复核了连续弧段、图注和外观。",
+      "units": "m, assumed parallel to ENU",
+      "references": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "residuals_uv_m": [
+        [
+          1.5,
+          0.6
+        ],
+        [
+          -2.5,
+          0.3
+        ],
+        [
+          1,
+          -0.9
+        ]
+      ],
+      "alignment": "附近三栋的包围盒中心等权平移。UV = R(6.43°) × (drawing − origin)。独立实地控制点缺失，残差不可作定位精度。",
+      "origin": [
+        55569.59052,
+        22646.05667
+      ],
+      "entrance": [
+        55751.185692,
+        22805.415743
+      ],
+      "rotation_deg": -13.826788
+    }
   }
 }

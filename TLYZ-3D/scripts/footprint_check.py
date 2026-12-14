@@ -35,7 +35,7 @@ for k,asset in records.items():
     cover=proj.intersection(g).area
     checks.append(dict(id=k,name=asset['name'],anchor=asset['anchor'],base_faces_over_road_m2=round(sh.union_all(low[k],grid_size=.005).intersection(d['routes']).area,3),source_m2=round(g.area,2),projected_m2=round(proj.area,2),coverage_pct=round(100*cover/g.area,2),
                         iou_pct=round(100*cover/proj.union(g).area,2),projection_over_road_m2=round(proj.intersection(d['routes']).area,2)))
-    if k in ['TL002','TL004','TL003']:selected.append((g,proj,checks[-1]))
+    if k in ['TL002','TL004','TL003','TL015']:selected.append((g,proj,checks[-1]))
 save('review/projections.json',dict(
     method='GLB 朝上三角面向 ENU 水平投影，5 毫米计算网格。投影包括屋檐、台阶、门廊与窗台，来源面为校内估计轮廓。IoU 衡量二者面积交并比，不反映实地位置误差。',
     road_overlap_source_buildings_m2=round(d['built'].intersection(d['routes']).area,6),
@@ -46,9 +46,9 @@ def draw(g,color,scale,cx,cy,dx,dy):
         for loop in [a.exterior,*a.interiors]:
             path+='M'+'L'.join('%0.2f,%0.2f'%(dx+(x-cx)*scale,dy-(y-cy)*scale) for x,y in loop.coords)+'Z'
     return f'<path d="{path}" fill="{color}" fill-rule="evenodd"/>'
-svg=['''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1170" style="font-family:Microsoft YaHei,sans-serif" viewBox="0 0 1600 1170">
-<rect width="1600" height="1170" fill="#f6f6f1"/><g fill="#153a39"><text x="64" y="72" font-size="40" font-weight="bold">铜陵一中 · 学院路本部  /  建筑轮廓核对</text>
-<text x="65" y="122" font-size="22">从最终 GLB 读取三维网格，按正北向上投影。三幅图各自适配比例。</text>
+svg=['''<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1458" style="font-family:Microsoft YaHei,sans-serif" viewBox="0 0 1600 1458">
+<rect width="1600" height="1458" fill="#f6f6f1"/><g fill="#153a39"><text x="64" y="72" font-size="40" font-weight="bold">铜陵一中 · 学院路本部  /  建筑轮廓核对</text>
+<text x="65" y="122" font-size="22">从最终 GLB 读取三维网格，按正北向上投影。四幅图各自适配比例。</text>
 <rect x="900" y="88" width="24" height="24" fill="#36776e"/><text x="938" y="110" font-size="22">重合</text>
 <rect x="1032" y="88" width="24" height="24" fill="#e77f45"/><text x="1070" y="110" font-size="22">仅三维投影</text>
 <rect x="1250" y="88" width="24" height="24" fill="#649dd0"/><text x="1288" y="110" font-size="22">仅估计基底</text>''']
@@ -61,8 +61,8 @@ for i,(g,p,r) in enumerate(selected):
         svg.append(f'<text x="70" y="{y+115+38*j}" font-size="22">{title}</text>')
     for a,c in [(g,'#649dd0'),(p,'#e77f45'),(p.intersection(g),'#36776e')]:
         svg.append(draw(a,c,scale,(X+x)/2,(Y+y2)/2,1000,y+145))
-svg.append('''<path d="M64 1036H1536" stroke="#b4c3bf"/><text x="68" y="1082" font-size="21">模型投影包括挑檐、外阶和柱廊。底图轮廓的具体测绘口径未知，交并比不能用来证明实地精度。</text>
-<text x="68" y="1128" font-size="20" fill="#43695f">OSM contributors · Overture Maps Foundation · Shi et al. 2023 CC BY 4.0 · Copernicus Sentinel 2026</text></g></svg>''')
+svg.append('''<path d="M64 1324H1536" stroke="#b4c3bf"/><text x="68" y="1370" font-size="21">模型投影包括挑檐、外阶和柱廊。底图轮廓的具体测绘口径未知，交并比不能用来证明实地精度。</text>
+<text x="68" y="1416" font-size="20" fill="#43695f">OSM contributors · Overture Maps Foundation · Shi et al. 2023 CC BY 4.0 · Copernicus Sentinel 2026</text></g></svg>''')
 (ROOT/'review/16_projection.svg').write_text(''.join(svg),encoding='utf8')
 print('Compared',len(checks),'GLB building groups')
 print([r for r in checks if r['id'].startswith('TL') or r['projection_over_road_m2']])

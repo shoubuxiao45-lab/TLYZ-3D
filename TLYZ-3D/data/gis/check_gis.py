@@ -20,6 +20,10 @@ assert data == json.loads(json.dumps(build())), "与本地快照和估算参数�
 raw = load("candidates.geojson")
 cal = load("calibration.json")
 site = Polygon(data["boundary"]["points"])
+extension=Polygon(data["extension"]["points"])
+assert extension.is_valid and extension.intersects(site)
+combined=site.union(extension)
+assert combined.geom_type=="Polygon"
 assert site.is_valid and data["boundary"]["id"] == "w853301959"
 assert site.boundary.distance(Point(0, 0)) < 0.001
 ids = [f["id"] for k in groups for f in data[k]]
@@ -27,7 +31,7 @@ assert len(ids) == len(set(ids))
 refs = {f["internal_ref"] for f in raw["features"]}
 used = {key for b in data["buildings"] for key in b["sources"] if key in refs}
 assert len(refs) == 17 and used == refs
-all_refs = refs | {"S2", "OSM"} | set(cal["photo_references"])
+all_refs = refs | {"S2", "OSM"} | set(cal["photo_references"]) | set(cal["site_plans"])
 geoms = {}
 residuals = []
 for k in groups:
@@ -44,7 +48,8 @@ for k in groups:
             g = LineString(coords)
         else:
             g = Polygon(coords, f.get("holes", []))
-            assert site.covers(g), f["id"]
+            check_site = combined if f["id"] in {"TL-B11","TL-S03"} else site
+            assert check_site.covers(g), f["id"]
         assert g.is_valid and not g.is_empty
         geoms[f["id"]] = g
 assert max(residuals) < 0.002
@@ -58,7 +63,9 @@ for f in data["roads"]:
     road_length += line.length
     corridor = line.buffer(f["width_m"] * 0.5, cap_style="flat")
     assert all(corridor.intersection(g).area < 0.0001 for g in buildings.values()), f["id"]
-    if line.difference(site).length > 0.001:
+    if f["id"]=="TL-R10":
+        assert combined.covers(line)
+    elif line.difference(site).length > 0.001:
         outside[f["id"]] = round(line.difference(site).length, 3)
 assert set(outside) == {"TL-R01"}
 gate = LineString(data["gates"][0]["line_points"])
@@ -97,6 +104,9 @@ report = {
     "osm_boundary_id": data["boundary"]["id"],
     "source_area_m2": round(site.area, 2),
     "bounds_xy_m": list(site.bounds),
+    "additional_model_terrain_m2":round(combined.area-site.area,2),
+    "library_outside_historic_boundary_m2":round(geoms["TL-B11"].difference(site).area,2),
+    "extension_scope":"仅图书馆及其前场、连接道使用扩展地表，原校界独立保留。",
     "counts": {k: len(data[k]) for k in groups},
     "unique_ids": len(ids),
     "overture_candidates": len(refs),

@@ -5,13 +5,13 @@
   "width": 1920,
   "height": 1080,
   "camera": [
-    8.845590741368701,
-    7.05376113803591,
+    8.84559091890815,
+    7.0537611141929295,
     1.73
   ],
   "target": [
-    9.836719175461837,
-    6.920853549343288,
+    9.83672098133854,
+    6.920865669023701,
     1.73
   ],
   "fov": 62,
@@ -19,23 +19,23 @@
   "white": false,
   "isolated": null,
   "selected": null,
-  "assets": 16,
+  "assets": 17,
   "stats": {
-    "nodes": 1420,
+    "nodes": 1544,
     "instances": 24,
-    "batches": 86
+    "batches": 119
   },
-  "calls": 83,
-  "triangles": 335104,
+  "calls": 112,
+  "triangles": 397985,
   "version": "178",
   "missing": [],
-  "seconds": 60.001599999999996,
+  "seconds": 60.0017,
   "warmup": 3,
-  "frames": 2320,
-  "fps": 38.66563558305112,
-  "p95Ms": 33.30000000000291,
-  "maxCalls": 83,
-  "maxTriangles": 341944,
+  "frames": 1820,
+  "fps": 30.332473913239127,
+  "p95Ms": 77.5,
+  "maxCalls": 116,
+  "maxTriangles": 402469,
   "route": {
     "start": [
       8.845589364092948,

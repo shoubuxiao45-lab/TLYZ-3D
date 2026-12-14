@@ -19,7 +19,7 @@ export class WalkMap {
   constructor(assets){
     this.blocks=assets.filter(a=>(a.bounds || a.polygon) && !a.walkable);
     this.grid=new Map();
-    this.water=[];
+    this.water=assets.flatMap(a=>a.noWalk||[]);
     this.r=.31;
   }
   static key(x,y) {return Math.floor(x/6)+':'+Math.floor(y/6);}

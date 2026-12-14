@@ -9,25 +9,28 @@
     266.082,
     154.252
   ],
+  "additional_model_terrain_m2": 7574.77,
+  "library_outside_historic_boundary_m2": 1651.12,
+  "extension_scope": "仅图书馆及其前场、连接道使用扩展地表，原校界独立保留。",
   "counts": {
-    "buildings": 10,
-    "roads": 9,
+    "buildings": 11,
+    "roads": 10,
     "water": 0,
     "sports": 2,
     "gates": 1,
     "green": 4,
     "parking": 0,
     "poi": 2,
-    "squares": 2
+    "squares": 3
   },
-  "unique_ids": 30,
+  "unique_ids": 33,
   "overture_candidates": 17,
-  "estimated_building_groups": 10,
+  "estimated_building_groups": 11,
   "surveyed_heights": 0,
-  "polygons_valid": 18,
+  "polygons_valid": 20,
   "building_overlaps": [],
   "full_width_road_building_overlaps": [],
-  "road_centreline_m": 906.29,
+  "road_centreline_m": 1024.25,
   "uv_roundtrip_max_m": 0.001,
   "outside_boundary": {
     "road_centreline_m": {

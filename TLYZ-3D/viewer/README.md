@@ -1,15 +1,23 @@
 # 铜陵市第一中学 · 学院路本部查看器
 
-直接打开 [Tongling.html（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.0.0/TLYZ-3D-complete.zip)。WebGL 2 浏览器会自动载入一个主场景。若画面卡顿，右上方切到流畅。高清启用多重采样、受限的亮度锐化和基于深度的局部接触阴影。柔和保留阴影并关闭锐化。流畅跳过后处理。浮点缓冲不可用时自动回落到流畅。离线文件不加载外部资源，手动点击来源链接才访问其资料页。
+直接打开 [Tongling.html（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)。WebGL 2 浏览器会自动载入一个主场景。若画面卡顿，右上方切到流畅。高清环绕和鸟瞰启用多重采样、受限的亮度锐化和基于深度的局部接触阴影。高清步行保留原生分辨率，采用单采样 HDR，加上对比度限制的边缘滤波。柔和保留阴影并关闭锐化。流畅跳过多重采样和后处理。浮点缓冲不可用时自动回落到流畅。离线文件不加载外部资源，手动点击来源链接才访问其资料页。
+
+## 辅仁图书馆
+
+从[馆前视角（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)进入，或在顶部“学院路本部”下拉菜单中选择“辅仁图书馆”。按 F 搜索“辅仁”“图书馆”“Furen”或“TL015”，只有一条结果时可按回车直接前往。选择“独立查看”可围绕单体旋转，点“回到校园”恢复周边环境。选中图书馆后点“漫游”从馆前出发，按 H 回到正门。两处下沉庭院可以环绕观察。地面漫游会挡住洞口，不能沿梯下楼。
 
 | 操作 | 控制 |
 |---|---|
 | 视角 | 左键拖动环绕，右键平移，滚轮缩放，H 回到初始视角，T 鸟瞰 |
 | 漫游 | 点漫游或按 W，拖动转头，W A S D 或方向键移动，Shift 快行，Esc 返回 |
-| 查询 | 点击建筑或按 F 按名称和编号检索，选择“独立查看”环绕单体 |
-| 形体 | B 切换白模，隐藏植被。网页白模显示详细几何，导出的 white.glb 是早期体块模型 |
+| 查询 | 点击建筑、从顶栏选地点，或按 F 检索名称、别名与编号。选“独立查看”可环绕单体 |
+| 形体 | B 切换白模，隐藏植被。网页白模显示详细几何，导出的 white.glb 是简化体块模型 |
 | 触屏 | 单指旋转或转头，双指缩放，使用页面方向键移动 |
 
 world.js 依据资产前缀合并批次、追踪三角面范围并分配拾取对象。植被实例共用网格，C 级建筑在距离较大时减去部分附属构件。实时交互使用简化地面碰撞与固定视高，不支持完整室内、楼梯或逐级地形攀爬。独立查看景观时，资料卡中的视点可辅助调整构图。
 
-使用开发者控制台 `campusQA.info()` 查看模型统计，`campusQA.quality('detail')`、`campusQA.quality('soft')`、`campusQA.quality('fast')` 切换画质。通过 `await campusQA.benchmark(60)` 按固定路线测试。修改源码后重新运行 scripts/standalone.py 生成离线包。
+## 地点链接和检查
+
+在单场景地址后加地点编号可直接打开对应视角，如 `Tongling.html#TL015`、`viewer/#TL002`。地址片段切换无需重新载入模型。地点编号沿用 `data/metadata/assets.csv` 的 ID 列。地标资料可提供 `aliases` 字符串数组，检索时忽略拉丁字母大小写、空格、连字符和下划线。
+
+等待 `campusQA.ready` 为真后，使用 `campusQA.search('辅仁')` 检查匹配项，`campusQA.focus('TL015',true)` 独立查看，`campusQA.focus('TL015')` 回到馆前。用 `campusQA.info()` 查看当前选中编号与模型统计，`campusQA.quality('detail')`、`campusQA.quality('soft')`、`campusQA.quality('fast')` 切换画质。通过 `await campusQA.benchmark(60)` 按固定路线测试。修改源码后重新运行 scripts/standalone.py 生成离线包。

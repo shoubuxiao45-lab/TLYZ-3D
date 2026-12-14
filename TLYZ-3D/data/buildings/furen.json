@@ -1,0 +1,103 @@
+{
+  "id": "TL015",
+  "anchor": "TL-B11",
+  "door_uv": [
+    162.6063,
+    178.6933
+  ],
+  "angle_uv_deg": -7.396788,
+  "height": 16.2,
+  "width": 46.204,
+  "depth": 16,
+  "levels": 3,
+  "inscription": "辅礽图书馆",
+  "aliases": [
+    "辅仁图书馆",
+    "辅礽图书馆",
+    "阅览中心",
+    "图书阅览室",
+    "辅礽",
+    "Furen Library",
+    "fu ren tu shu guan",
+    "frtsg"
+  ],
+  "camera": [
+    -14,
+    -33,
+    6.3
+  ],
+  "target": [
+    -8,
+    -2.4,
+    7.75
+  ],
+  "fov": 44,
+  "materials": {
+    "furenBrick": "furenBrick",
+    "furenSlate": "furenSlate",
+    "furenGlass": "furenGlass",
+    "ivory": "ivory",
+    "brickDark": "brickDark"
+  },
+  "sources": {
+    "principal_facade": "https://www.tlyz.net/article?id=6689",
+    "arcade": "https://www.tlyz.net/article?id=3177",
+    "design": "https://www.tlyz.net/article?id=2756",
+    "aerial": "https://www.tlyz.net/index/index/article?id=6113",
+    "plan": "https://www.tlyz.net/article?id=3798"
+  },
+  "accuracy": "主楼、翼楼、台阶及两处下沉广场取自校方公开总平面图，转入本工程后为估计位置。宽、深指主楼。招标设计高度 16.2 米，立面细节按照片估算，非实测。",
+  "soloCamera": [
+    -28,
+    -94,
+    34
+  ],
+  "soloTarget": [
+    -5,
+    -5,
+    3.1
+  ],
+  "soloFov": 42,
+  "extension_uv": [
+    [
+      92,
+      143
+    ],
+    [
+      98.3,
+      204.3
+    ],
+    [
+      110.2,
+      212.4
+    ],
+    [
+      123.2,
+      221.2
+    ],
+    [
+      137,
+      222.8
+    ],
+    [
+      199.1,
+      199
+    ],
+    [
+      203.6,
+      195.2
+    ],
+    [
+      213,
+      181
+    ],
+    [
+      208.1,
+      137
+    ],
+    [
+      189,
+      134
+    ]
+  ]
+}
