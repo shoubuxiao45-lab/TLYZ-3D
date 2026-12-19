@@ -205,14 +205,14 @@ def build():
     # the library beyond its northern edge. The patch only supports rendering.
     import sys
     sys.path.insert(0, str(BASE.parents[1] / "scripts"))
-    import furen, furen_court
-    fc = furen.config()
+    import fureng, fureng_court
+    fc = fureng.config()
     ext = fc["extension_uv"]
     data["extension"] = dict(uv=ext, points=[enu(v) for v in ext], sources=["D3798", "P6113"],
         estimated=True, basis="图书馆补模的地表边缘，外沿仅作衔接，非地籍或现行校界。")
     def outline_fc(g):
-        return [list(q) for q in furen.uv_geometry(fc,g).exterior.coords[:-1]]
-    lib = building("B11", "辅仁图书馆", outline_fc(furen.footprint()),
+        return [list(q) for q in fureng.uv_geometry(fc,g).exterior.coords[:-1]]
+    lib = building("B11", "辅礽图书馆", outline_fc(fureng.footprint()),
         "D3798 P6113 P6689 P6689-3 P3177 P5543 P3172",
         "校方总图与航拍对应北侧扩建区。主楼、弧翼及两处庭院按总图重建，整体配准为估计。", 3)
     lib.update(footprint_method="registered_school_plan", confidence="轮廓有总图依据，位置为近似配准", design_height_m=fc["height"])
@@ -249,10 +249,10 @@ def build():
         "P6113 P5540",
         "靠近体育馆入口的铺地，外轮廓为估计。",
     )
-    plaza = feature("squares", "S03", "图书馆前场", outline_fc(furen_court.plaza()),
+    plaza = feature("squares", "S03", "图书馆前场", outline_fc(fureng_court.plaza()),
         {"place":"square"}, "D3798 P3177 P3177-14 P3184",
         "总图平台控制范围，实际铺地扣除建筑和两处下沉广场。")
-    plaza["courts"] = [outline_fc(g) for g in furen_court.pit().geoms]
+    plaza["courts"] = [outline_fc(g) for g in fureng_court.pit().geoms]
     for k, name, u, v in [("P01", "书形雕塑", 70, 0), ("P02", "广场旗杆", 14, 0)]:
         feature(
             "poi",

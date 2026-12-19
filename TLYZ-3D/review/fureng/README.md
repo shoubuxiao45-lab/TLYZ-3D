@@ -1,12 +1,12 @@
-# 铜陵一中 · 辅仁图书馆复核
+# 铜陵一中 · 辅礽图书馆复核
 
-[馆前漫游（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)　[单体及前场](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb)　[总平面核对](../01_plan.png)　[浏览器测试](checks.json)
+[馆前漫游（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)　[单体及前场](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/fureng.glb)　[总平面核对](../01_plan.png)　[浏览器测试](checks.json)
 
-![馆前实渲](辅仁图书馆_4K.jpg)
+![馆前实渲](辅礽图书馆_4K.jpg)
 
 ## 图纸和照片怎样对应
 
-[学校校园风景页](https://www.tlyz.net/article?id=5543)将其称为辅仁图书馆。按[门头照片](https://www.tlyz.net/article?id=6689)的写法，模型上为“辅礽图书馆”。搜索两种写法、阅览中心或 TL015 都可以找到。稳定建筑编号为 TL-B11，可选场景对象为 TL015。选择后点“漫游”从广场出发，点“独立查看”可旋转观察楼体和两个下沉庭院。
+图书馆以中国经济学家董辅礽命名，馆名取自其名，模型依[门头照片](https://www.tlyz.net/article?id=6689)题字作“辅礽图书馆”。搜索“辅礽”“图书馆”、阅览中心或 TL015 都可以找到。稳定建筑编号为 TL-B11，可选场景对象为 TL015。选择后点“漫游”从广场出发，点“独立查看”可旋转观察楼体和两个下沉庭院。
 
 | 部位 | 可核对内容 | 仍需补充的资料 |
 |---|---|---|
@@ -20,9 +20,9 @@
 
 ## 编辑和复建
 
-- [参数](../../data/buildings/furen.json)中的 `door_uv` 控制门廊与主墙交线中点，`angle_uv_deg` 控制主墙走向。局部 X 向站在馆前的观察者右手边，Y 向楼内，Z 向上。主楼宽、深控制场地和相机的相应方向缩放。
-- [配准复算](../../data/gis/furen_fit.py)和[底图说明](../../data/gis/README.md)记录图纸和既有校园之间的转换。修改总定位后按[复建说明](../../README.md)先重建 GIS 数据，随后生成 GLB、Blender 和单文件页面。
-- [楼体脚本](../../scripts/furen.py)与[前场脚本](../../scripts/furen_court.py)共用同一局部坐标。GLB 内的 TL015 和 FURENPLAZA 分别表示楼体与前场。查看器可同时选中两者，Blender 中使用 TL015 整体控制对象移动。独立 GLB 沿用校园 ENU 原点，导入其他软件后可用“选中全部并聚焦”查看。
+- [参数](../../data/buildings/fureng.json)中的 `door_uv` 控制门廊与主墙交线中点，`angle_uv_deg` 控制主墙走向。局部 X 向站在馆前的观察者右手边，Y 向楼内，Z 向上。主楼宽、深控制场地和相机的相应方向缩放。
+- [配准复算](../../data/gis/fureng_fit.py)和[底图说明](../../data/gis/README.md)记录图纸和既有校园之间的转换。修改总定位后按[复建说明](../../README.md)先重建 GIS 数据，随后生成 GLB、Blender 和单文件页面。
+- [楼体脚本](../../scripts/fureng.py)与[前场脚本](../../scripts/fureng_court.py)共用同一局部坐标。GLB 内的 TL015 和 FURENGPLAZA 分别表示楼体与前场。查看器可同时选中两者，Blender 中使用 TL015 整体控制对象移动。独立 GLB 沿用校园 ENU 原点，导入其他软件后可用“选中全部并聚焦”查看。
 - [桌面视图](desktop.jpg)　[手机尺寸模拟](mobile.jpg)　[独立查看](isolated.jpg)　[步行视角](walk.jpg)　[几何一致性](geometry.json)　[投影检查](../projections.json)　[Blender 回读](../blender_check.json)
 
 所有截图直接来自本地三维渲染。原始学校图片和图纸不随工程分发。

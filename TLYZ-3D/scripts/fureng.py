@@ -1,22 +1,22 @@
-"""辅仁图书馆 / 辅礽图书馆.  Form study from TLYZ P6689 and P3177.
+"""辅礽图书馆.  Form study from TLYZ P6689 and P3177.
 Local origin at the centre of the middle arch, X to the visitor's right.
 The GIS outline and the render mesh share the same local footprint.
 """
 from geometry import Part, Polygon, sin, cos, pi, math, read, pose, unary_union
 from shapely import box
 
-BRICK = 'furenBrick'
+BRICK = 'furengBrick'
 INK = '#232933'
 TRIM = 'ivory'
 SAND = '#d6c5ac'
 DARK = '#75372e'
-GLAZE = 'furenGlass'
+GLAZE = 'furengGlass'
 X0, X1, Y0, Y1 = -29.754, 16.45, 0., 16.
 W=X1-X0
 DOORS = [(0,2.36,6.04),(-6.36,1.16,5.38),(6.36,1.16,5.38)]
 
 def config():
-    return read('data/buildings/furen.json')
+    return read('data/buildings/fureng.json')
 
 def wingline(upper=False,detail=1):
     # Reconstruct tangent arcs in the entrance frame from the school site plan.
@@ -190,7 +190,7 @@ def roof(s):
     w=8.9
     corners=[(l,f,z),(r,f,z),(r,b,z),(l,b,z)]
     peaks=[(l+w,m,h),(r-w,m,h)]
-    s.mesh(corners+peaks,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(3,2,1,0)],'furenSlate')
+    s.mesh(corners+peaks,[(0,1,5,4),(1,2,5),(2,3,4,5),(3,0,4),(3,2,1,0)],'furengSlate')
     block(s,(l+r)*.5,r-l,f,b,14.215,14.314,'sill')
     for i,(a,j) in enumerate(zip(corners,[0,1,1,0])):
         s.beam(a,peaks[j],.082,'#70777d',10)
@@ -217,7 +217,7 @@ def wing(s):
                          (upper,5.019,9.167,BRICK),(upper.buffer(.18),9.07,9.29,TRIM),
                          (upper.buffer(.022),9.256,10.32,'cream'),
                          (upper.buffer(.235),10.23,10.496,TRIM),
-                         (upper.buffer(.05),10.47,10.59,'furenSlate')]:
+                         (upper.buffer(.05),10.47,10.59,'furengSlate')]:
         s.slab(g,lo,hi,mat)
     for g,lo,hi,mat in [(lower,5.025,5.99,BRICK),(lower.buffer(.12),5.961,6.143,TRIM)]:
         s.slab(g.difference(lower.buffer(-.32)),lo,hi,mat)
@@ -286,7 +286,7 @@ def entry(s,sign):
         block(s,k*.954,.012,-4.28,-2.024,.689,.697,'concrete')
 
 def make(dst,cfg,white=False):
-    s=Part('furen_local')
+    s=Part('fureng_local')
     if white:
         s.slab(footprint(),0,5,'grey')
         s.slab(sector(True),5,10.5,'grey')

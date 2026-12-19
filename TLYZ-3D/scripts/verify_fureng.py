@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 HTML = ROOT / "Tongling.html"
-OUT = ROOT / "review" / "furen"
+OUT = ROOT / "review" / "fureng"
 LIBRARY = "TL015"
 
 
@@ -86,7 +86,7 @@ def exercise(page, report, gallery):
     report["front_camera"] = check(ui=False)
     if gallery:
         page.set_viewport_size({"width": 3840, "height": 2160})
-        capture("辅仁图书馆_4K.jpg", ui=False)
+        capture("辅礽图书馆_4K.jpg", ui=False)
         page.set_viewport_size({"width": 1920, "height": 1080})
     page.evaluate("campusQA.ui(true)")
 
@@ -101,15 +101,15 @@ def exercise(page, report, gallery):
 
     page.locator("#index").click()
     search = page.locator("#search")
-    for key in ["辅仁", "辅礽图书馆", "图书馆", "阅览中心", "Furen Library",
-                "fu ren tu shu guan", "FRTSG", "tl-015", library["anchor"]]:
+    for key in ["辅礽", "辅礽图书馆", "图书馆", "阅览中心", "Fureng Library",
+                "fu reng tu shu guan", "FRTSG", "tl-015", library["anchor"]]:
         search.fill(key)
         actual = page.locator("#placeList code").all_text_contents()
         lookup = page.evaluate("q => campusQA.search(q).map(a => a.id)", key)
         require(actual.count(LIBRARY) == 1 and sorted(actual) == sorted(lookup),
                 "Search mismatch: " + key)
         report["queries"][key] = actual
-    search.fill("辅仁图书馆")
+    search.fill("辅礽图书馆")
     require(page.locator("#placeList code").all_text_contents() == [LIBRARY],
             "Full name is ambiguous")
     search.press("Enter")

@@ -59,7 +59,7 @@ def setup_collection_tree(scene, meta, expected):
     for obj in imported:
         key = obj.name.partition("__")[0]
         obj["asset_id"] = key
-        if key=="FURENPLAZA":
+        if key=="FURENGPLAZA":
             if key not in sub:sub[key]=collection(groups[0],"TL015  馆前广场与下沉庭院")
             target=sub[key]
             if "TL015" in pivots:

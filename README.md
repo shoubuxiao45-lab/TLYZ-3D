@@ -1,24 +1,24 @@
 # 铜陵市第一中学学院路本部 · 三维校园
 
-本版补入北侧的辅仁图书馆。站在馆前，可以看到左侧弧形红砖拱廊、偏右的三拱入口和四级台阶。选择“独立查看”可从空中观察两处下沉广场，选择“漫游”可从馆前出发。
+本版补入北侧的辅礽图书馆。站在馆前，可以看到左侧弧形红砖拱廊、偏右的三拱入口和四级台阶。选择“独立查看”可从空中观察两处下沉广场，选择“漫游”可从馆前出发。
 
 **[下载完整工程 ZIP](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip)**　·　[竖屏短片 36 秒](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling-vertical-4K.mp4)　·　[横屏短片 60 秒](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling-landscape-4K.mp4)　·　[校验值](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/SHA256SUMS.txt)
 
-![铜陵市第一中学学院路本部三维渲染](TLYZ-3D/review/furen/辅仁图书馆_4K.jpg)
+![铜陵市第一中学学院路本部三维渲染](TLYZ-3D/review/fureng/辅礽图书馆_4K.jpg)
 
-**v1.1.0**　[单文件离线漫游](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [图书馆单体及前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb) · [建模依据与近景](TLYZ-3D/review/furen/README.md)
+**v1.1.0**　[单文件离线漫游](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [图书馆单体及前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/fureng.glb) · [建模依据与近景](TLYZ-3D/review/fureng/README.md)
 
-[学校校园风景页](https://www.tlyz.net/article?id=5543)写作“辅仁图书馆”，[正立面题字](https://www.tlyz.net/article?id=6689)为“辅礽图书馆”，两个名字对应同一个地点。两部 4K 短片保留补模前的画面，新增图书馆可在三维校园或单体模型中查看。
+图书馆以中国经济学家董辅礽命名，馆名作“辅礽图书馆”，[正立面题字](https://www.tlyz.net/article?id=6689)同此。两部 4K 短片保留补模前的画面，新增图书馆可在三维校园或单体模型中查看。
 
 ## 漫游与编辑
 
-1. 下载上方完整包，解压后双击 `开始浏览.html`，可观看影片、查看图集或进入三维校园。 想直接看新馆，可双击 `辅仁图书馆.html`，也可按 F 搜索“辅仁图书馆”“辅礽图书馆”或 `TL015`。
+1. 下载上方完整包，解压后双击 `开始浏览.html`，可观看影片、查看图集或进入三维校园。 想直接看新馆，可双击 `辅礽图书馆.html`，也可按 F 搜索“辅礽图书馆”或 `TL015`。
 2. 在 Chrome 或 Edge 中打开 `TLYZ-3D/Tongling.html`，拖动环绕，滚轮缩放，点选建筑查看资料。进入漫游后用 WASD 移动，Esc 退出。
 3. 在 Blender 4.5 中打开 `TLYZ-3D/scene/Tongling.blend`。若需导入其他软件，可使用 `TLYZ-3D/export/` 下的 GLB。
 
 | 图书馆与两处下沉广场 | 弧形拱廊与入口台阶 |
 |:---:|:---:|
-| ![图书馆与两处下沉广场](TLYZ-3D/review/furen/aerial.jpg) | ![弧形拱廊与入口台阶](TLYZ-3D/review/furen/arcade.jpg) |
+| ![图书馆与两处下沉广场](TLYZ-3D/review/fureng/aerial.jpg) | ![弧形拱廊与入口台阶](TLYZ-3D/review/fureng/arcade.jpg) |
 
 ## 项目文件
 

@@ -4,7 +4,7 @@
   "pass": true,
   "offline": true,
   "queries": {
-    "辅仁": [
+    "辅礽": [
       "TL015"
     ],
     "辅礽图书馆": [
@@ -16,10 +16,10 @@
     "阅览中心": [
       "TL015"
     ],
-    "Furen Library": [
+    "Fureng Library": [
       "TL015"
     ],
-    "fu ren tu shu guan": [
+    "fu reng tu shu guan": [
       "TL015"
     ],
     "FRTSG": [
@@ -73,7 +73,7 @@
       "calls": 47,
       "sha256": "7adcdcaaed0a04b1176ad718137109844e0d7c53b91cb26989e51ab278dccf11"
     },
-    "辅仁图书馆_4K.jpg": {
+    "辅礽图书馆_4K.jpg": {
       "camera": [
         160.11423707436376,
         130.6611343215705,

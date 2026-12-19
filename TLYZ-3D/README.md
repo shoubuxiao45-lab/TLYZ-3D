@@ -4,13 +4,13 @@
 
 解压后双击[开始浏览（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip)，或将单文件 [Tongling.html（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) 用新版 Chrome、Edge 打开。支持离线查看，推荐启用硬件加速。从正门向内看，书形雕塑和科技楼位于广场中轴上。选择“体育馆”可查看曲面挑檐和玻璃带。
 
-## 辅仁图书馆
+## 辅礽图书馆
 
-[直接到馆前（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [仅下载图书馆与前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb) · [复原依据与近景](review/furen/README.md)
+[直接到馆前（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [仅下载图书馆与前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/fureng.glb) · [复原依据与近景](review/fureng/README.md)
 
-![图书馆正立面](review/furen/辅仁图书馆_4K.jpg)
+![图书馆正立面](review/fureng/辅礽图书馆_4K.jpg)
 
-学校校园风景栏目作“辅仁图书馆”，馆前题字作“辅礽图书馆”。按 F 搜索两个名称均可打开同一座建筑。选中后点“漫游”可从馆前出发。原校园入口、编号和其他楼体仍然保留。随包影片录制于补模之前。
+图书馆以中国经济学家董辅礽命名，馆名作“辅礽图书馆”。按 F 搜索“辅礽图书馆”“图书馆”或 `TL015` 均可打开该建筑。选中后点“漫游”可从馆前出发。原校园入口、编号和其他楼体仍然保留。随包影片录制于补模之前。
 
 ## 覆盖范围
 
@@ -21,7 +21,7 @@
 | 依据和取舍 | [委托提示词](../铜陵市第一中学-三维建模工程提示词.md) · [来源登记](data/references/README.md) · [底图与证据](data/gis/README.md) |
 | 核对与交互 | [总图](review/01_plan.png) · [资产清单](data/metadata/assets.csv) · [查看器操作](viewer/README.md) |
 | 模型 | [主场景（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [体块白模（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [核心地标（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [运动场组（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) |
-| 编辑 | [Blender 工程（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [地标参数](data/buildings/architecture.json) · [图书馆参数](data/buildings/furen.json) · [场景参数](data/metadata/settings.json) · [材质](assets/materials/palette.json) |
+| 编辑 | [Blender 工程（完整包）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/TLYZ-3D-complete.zip) · [地标参数](data/buildings/architecture.json) · [图书馆参数](data/buildings/fureng.json) · [场景参数](data/metadata/settings.json) · [材质](assets/materials/palette.json) |
 | 验收 | [检查记录](review/验收记录.md) · [投影叠合](review/16_projection.svg) · [视频与封面](../发布说明.md) |
 
 模型在局部 ENU 米制坐标中工作，X 东、Y 北、Z 上。导出 GLB 为 X、Z、−Y，Blender 导入后恢复 Z 朝上。对象编号与节点名前缀一致。独立 GLB 包含网格与材质，水面、天空、屏幕空间阴影和锐化属于查看器效果，通用模型软件中会有差异。Blender 工程有 11 台相机，采用 4K 输出设置，图像已嵌入。
@@ -32,18 +32,18 @@
 
 ```sh
 python -m pip install -r requirements.txt
-python data/gis/furen_fit.py
+python data/gis/fureng_fit.py
 python data/gis/prepare_gis.py
 python data/gis/check_gis.py
 python scripts/draw_plan.py
 python scripts/build_campus.py
 python scripts/footprint_check.py
-python scripts/check_furen.py
+python scripts/check_fureng.py
 python scripts/standalone.py
 blender -b --factory-startup -P scripts/blender_scene.py
 python scripts/verify_offline.py
 python scripts/verify_assets.py
-python scripts/verify_furen.py --uhd
+python scripts/verify_fureng.py --uhd
 python scripts/verify_web.py library4k uhd shots
 python scripts/verify_web.py bench fast
 ```

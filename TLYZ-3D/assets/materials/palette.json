@@ -333,19 +333,19 @@
     "tile",
     21
   ],
-  "furenBrick": [
+  "furengBrick": [
     "b25d49",
     0.82,
     0,
     "yzbrick",
     2.048
   ],
-  "furenGlass": [
+  "furengGlass": [
     "365365",
     0.21,
     0.37
   ],
-  "furenSlate": [
+  "furengSlate": [
     "696f78",
     0.78,
     0.09,

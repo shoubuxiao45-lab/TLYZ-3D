@@ -8,9 +8,9 @@
 - [正门、科技楼与逸夫楼](地标.md)记录了题字、穹顶、外廊和折返梯的照片依据及建模方式。[开放日广角照片](https://www.tlyz.net/article?id=6113)中，入校向前看，逸夫楼在左，书形雕塑与科技楼在中，体育馆在右，操场在后。不同年份的图像可能反映不同阶段的校园。
 - 场景有 17 个可选对象，包括 11 个建筑组、1 个校门和 5 处景观或设施。A、B、C 只记录细节等级。请保留场景编号与底图编号的映射。普通楼的编号中留有空位，避免后续新资料导致整批改号。
 
-## TL015 · TL-B11 辅礽图书馆（辅仁图书馆）
+## TL015 · TL-B11 辅礽图书馆
 
-学校[校园风景栏目](https://www.tlyz.net/index/index/article?id=5543)使用“辅仁图书馆”作标题。该页展牌、[2023 年 3 月 27 日开馆报道](https://www.tlyz.net/article?id=3172)及[2026 年 9 月正门照片](https://www.tlyz.net/article?id=6689)中的馆名均为“辅礽图书馆”。“礽”读 réng。核对资料时可用两种写法查找同一座馆。
+图书馆以中国经济学家董辅礽命名，馆名作“辅礽图书馆”，“礽”读 réng。[2023 年 3 月 27 日开馆报道](https://www.tlyz.net/article?id=3172)及[2026 年 9 月正门照片](https://www.tlyz.net/article?id=6689)中的馆名均为“辅礽图书馆”。
 
 | 校方资料及照片编号 | 可直接核对的内容 |
 |---|---|
@@ -21,7 +21,7 @@
 
 学院路 601 号[新建图书阅览室装饰工程招标公告](https://www.tlyz.net/article?id=2756)列明地上三层、局部两层，地下两层，建筑高度 16.2 米，地上建筑面积 3,673 平方米、地下建筑面积 7,120.65 平方米。[电梯采购公告](https://www.tlyz.net/article?id=2521)也列明地上三站、地下两站。这些是招标阶段的工程数据。地上建筑面积是各层面积之和，不能直接当作建筑占地面积。
 
-[校方总图](https://www.tlyz.net/article?id=3798)和[另一版图纸](https://www.tlyz.net/article?id=3778)支持主楼、曲面外廊、两处下沉广场、四级台阶及左庭院梯段的建模。详见[配准方法](../gis/README.md)、[馆体脚本](../../scripts/furen.py)与[庭院脚本](../../scripts/furen_court.py)。右侧梯段及开窗采用可替换的估计构件。
+[校方总图](https://www.tlyz.net/article?id=3798)和[另一版图纸](https://www.tlyz.net/article?id=3778)支持主楼、曲面外廊、两处下沉广场、四级台阶及左庭院梯段的建模。详见[配准方法](../gis/README.md)、[馆体脚本](../../scripts/fureng.py)与[庭院脚本](../../scripts/fureng_court.py)。右侧梯段及开窗采用可替换的估计构件。
 
 以上照片的原始网址与 SHA-256 摘要见[配准记录](../gis/calibration.json)的 `photo_references`。影像可支持立面辨认，无法单独确定楼角坐标、准确朝向、弧廊半径、庭院深度及背面开窗。校内位置与构件尺寸仍需实测复核，地下空间及室内布局不在本次室外建模范围内。
 
@@ -40,7 +40,7 @@
 
 ## 更新顺序
 
-1. 先取得同一坐标系下的校界控制点、各栋外角及高程。在[图书馆参数](../buildings/furen.json)、[生成底图](../gis/prepare_gis.py)与[场景定位](../metadata/settings.json)中同步更正，重新生成派生数据。场景中地标、摄影机与漫游起点沿广场 U、V 轴编辑，读取时统一转到东、北方向。
+1. 先取得同一坐标系下的校界控制点、各栋外角及高程。在[图书馆参数](../buildings/fureng.json)、[生成底图](../gis/prepare_gis.py)与[场景定位](../metadata/settings.json)中同步更正，重新生成派生数据。场景中地标、摄影机与漫游起点沿广场 U、V 轴编辑，读取时统一转到东、北方向。
 2. 以现场正立面和侧视照片复核开间、墙体深度、屋盖和附属结构。调整[地标参数](../buildings/architecture.json)、[景观参数](../metadata/landscape.json)和[材质表](../../assets/materials/palette.json)，对手工精修的单体先另存。
 3. 按[工程说明](../../README.md)重建后，复核[三维投影](../../review/16_projection.svg)、[地理检查](../gis/checks.json)与[文件检查](../../review/验收记录.md)。三维投影与估计面一致，仅说明模型按设计装配。
 
