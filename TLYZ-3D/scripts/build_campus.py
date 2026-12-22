@@ -38,7 +38,7 @@ def check_outputs():
     report='review/build.json'
     previous=read(report)['files'] if (ROOT/report).is_file() else []
     known={v['file']:v.get('sha256') for v in previous}
-    for name in ('tongling','white','core','sports','furen'):
+    for name in ('tongling','white','core','sports','fureng'):
         dst=ROOT/'export'/(name+'.glb')
         if dst.exists() and hashlib.sha256(dst.read_bytes()).hexdigest()!=known.get(dst.name):
             raise RuntimeError(f'{dst.name} 已修改，保留手工原件。请将其另存后移出生成目录。')
@@ -52,8 +52,8 @@ def main():
     m,c=campus(d)
     scenes=[c]
     reports.append(export(m,'tongling.glb'))
-    reports.append(export(m,'core.glb',{'TL001','TL002','TL003','TL015','FURENPLAZA','TL101','TL103'}))
-    reports.append(export(m,'furen.glb',{'TL015','FURENPLAZA'}))
+    reports.append(export(m,'core.glb',{'TL001','TL002','TL003','TL015','FURENGPLAZA','TL101','TL103'}))
+    reports.append(export(m,'fureng.glb',{'TL015','FURENGPLAZA'}))
     reports.append(export(m,'sports.glb',{'TL004','TL102','TL105'}))
     save('data/metadata/viewer.json',dict(scenes=scenes))
     write_inventory(scenes)

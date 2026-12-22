@@ -288,10 +288,10 @@ def campus_trees(m,d):
             sites.append((u,v))
             emit(u,v,params['backgroundScale']*rng.uniform(.81,1.1),False,False,-.055)
     # Framing trees outside the platform. Avoid the CAD footprint and plaza.
-    import furen
-    lib=furen.config()
+    import fureng
+    lib=fureng.config()
     for x,y,k in [(19,10.6,.78),(25.2,10.7,.9),(33.5,11.5,1.08),(42.6,11.8,1.13),(48.8,3.8,.94),(48.8,-4.8,.91),(48.8,-14,.89)]:
-        u,v=uvpoint(d, furen.uv_point(lib,(x,y,0))[:2])
+        u,v=uvpoint(d, fureng.uv_point(lib,(x,y,0))[:2])
         pt=Point(u,v)
         if not outer.covers(pt) or d['built'].distance(pt)<3.45 or any((u-i)**2+(v-j)**2<4.65**2 for i,j in sites):continue
         sites.append((u,v))

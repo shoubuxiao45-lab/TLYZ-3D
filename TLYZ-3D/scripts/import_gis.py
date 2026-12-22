@@ -99,7 +99,7 @@ def buildings(m,d,white=False):
         h=override.get('height',lv*3.84+.9)
         gt=i in focus
         if i=='TL-B11':
-            import furen as f
+            import fureng as f
             fc=f.config()
             key=fc['id']
             def locate(k):return uv(f.uv_point(fc,fc[k]))
@@ -107,7 +107,7 @@ def buildings(m,d,white=False):
             f.make(s,fc,white)
             s.place()
             m.assets.append(asset(key,r['name'],
-                '校方校园风景页写作“辅仁图书馆”，门头题字为“辅礽图书馆”。三层、弧形翼楼两层，设计高度 16.2 米。校方总图与旧底图近似配准，立面按照片复原。',page(6689),
+                '馆名取自中国经济学家董辅礽，门头题字为“辅礽图书馆”。三层、弧形翼楼两层，设计高度 16.2 米。校方总图与旧底图近似配准，立面按照片复原。',page(6689),
                 [*ctr,8.1],locate('camera'),locate('target'),list(g.bounds),'铜陵市第一中学 · 图书馆实景',True,True,
                 level='A',anchor=i,polygon=r['points'],aliases=fc['aliases'],fov=fc['fov'],soloCamera=locate('soloCamera'),
                 soloTarget=locate('soloTarget'),soloFov=fc['soloFov'],

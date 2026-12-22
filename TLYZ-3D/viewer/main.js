@@ -269,7 +269,7 @@ function searchPlaces(query='') {
   const q=searchKey(query);
   return (cfg?.assets||[]).filter(a=>{
     const names=[a.name,a.id,a.anchor||''].concat(a.aliases||[]);
-    if(a.id==='TL015')names.push('輔仁圖書館','Furen Library','fu ren tu shu guan','frtsg');
+    if(a.id==='TL015')names.push('輔礽圖書館','Fureng Library','fu reng tu shu guan','frtsg');
     return names.some(name=>searchKey(name).includes(q));
   });
 }

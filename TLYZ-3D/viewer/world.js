@@ -60,7 +60,7 @@ function makeWater(g) {
 function objectId(node, ids) {
   while(node) {
     const s=node.name.split('__')[0];
-    if (s==='FURENPLAZA' && ids.has('TL015')) return 'TL015';
+    if (s==='FURENGPLAZA' && ids.has('TL015')) return 'TL015';
     if (ids.has(s) || s==='VEG') return s;
     node=node.parent;
   }

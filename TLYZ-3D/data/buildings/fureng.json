@@ -12,13 +12,12 @@
   "levels": 3,
   "inscription": "辅礽图书馆",
   "aliases": [
-    "辅仁图书馆",
     "辅礽图书馆",
     "阅览中心",
     "图书阅览室",
     "辅礽",
-    "Furen Library",
-    "fu ren tu shu guan",
+    "Fureng Library",
+    "fu reng tu shu guan",
     "frtsg"
   ],
   "camera": [
@@ -33,9 +32,9 @@
   ],
   "fov": 44,
   "materials": {
-    "furenBrick": "furenBrick",
-    "furenSlate": "furenSlate",
-    "furenGlass": "furenGlass",
+    "furengBrick": "furengBrick",
+    "furengSlate": "furengSlate",
+    "furengGlass": "furengGlass",
     "ivory": "ivory",
     "brickDark": "brickDark"
   },

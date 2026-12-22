@@ -1368,7 +1368,7 @@
     },
     {
       "id": "TL-B11",
-      "name": "辅仁图书馆",
+      "name": "辅礽图书馆",
       "kind": "polygon",
       "points": [
         [
@@ -2248,7 +2248,7 @@
       ],
       "tags": {
         "building": "school",
-        "name": "辅仁图书馆"
+        "name": "辅礽图书馆"
       },
       "version": 1,
       "edited": null,

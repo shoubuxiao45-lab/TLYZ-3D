@@ -137,7 +137,7 @@ export function finishes(materials,sky,anisotropy){
     for(const tex of [m.map,m.roughnessMap,m.aoMap,m.normalMap]){
       if(tex)tex.anisotropy=Math.min(/^twig|^leaf/.test(n)?2:8,anisotropy);
     }
-    const code=/^(glass|furenGlass)/.test(n)?windows:/^(twig|leaf)/.test(n)?plants:/^(lawn|grass)$/.test(n)?lawn:
+    const code=/^(glass|furengGlass)/.test(n)?windows:/^(twig|leaf)/.test(n)?plants:/^(lawn|grass)$/.test(n)?lawn:
       /^(cream|white|wall|brick|tlbrick|tile|stone|darkstone|concrete)$/.test(n)?wall:null;
     if(!code)continue;
     const base=m.onBeforeCompile;

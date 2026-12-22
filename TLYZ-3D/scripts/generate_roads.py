@@ -28,7 +28,7 @@ def layout(d):
     d['field']=Polygon(sport['points'])
     ctr=uvpoint(d,sport['center_uv'])
     d['stand']=pose(box(-55,-37,-45.6,37),ctr,math.radians(sport['angle_deg']))
-    import furen as f, furen_court as fc
+    import fureng as f, fureng_court as fc
     d['libraryPlaza']=local(d,f.uv_geometry(f.config(),fc.plaza()))
     d['pit']=local(d,f.uv_geometry(f.config(),fc.pit()))
     d['floor']=unary_union([poly(r) for r in d['squares'] if r['id']!='TL-S03']+[
@@ -290,11 +290,11 @@ def make(m,d,white=False):
     site=m.part('SITE');sq=m.part('TL101');field=m.part('TL102');book=m.part('TL103')
     north=m.part('TL104');rotary=m.part('TL105')
     a=angle(d)
-    import furen as f, furen_court as fc
+    import fureng as f, fureng_court as fc
     cfg=f.config()
     temp=Part('court_local')
     fc.make(temp,f.footprint(),white)
-    forecourt=m.part('FURENPLAZA').place(uvpoint(d,cfg['door_uv']),a+math.radians(cfg['angle_uv_deg']))
+    forecourt=m.part('FURENGPLAZA').place(uvpoint(d,cfg['door_uv']),a+math.radians(cfg['angle_uv_deg']))
     f.copy_local(forecourt,temp,cfg,white)
     forecourt.place()
     site.slab(box(-800,-800,800,800).difference(d['pit']),-1.05,-1.05,'base')

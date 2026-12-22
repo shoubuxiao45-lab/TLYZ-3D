@@ -90,7 +90,7 @@ def _shell(s,shape,white,wall=.16):
     g,f = GRADE,GRADE-DEPTH
     inner = shape.buffer(-wall,join_style=2)
     s.slab(shape,f-.32,f,'grey' if white else 'rubberBlue')
-    s.slab(shape.difference(inner),f,g,'grey' if white else 'furenBrick')
+    s.slab(shape.difference(inner),f,g,'grey' if white else 'furengBrick')
     if not white:
         # Perimeter drain and non-slip control joints in the blue surfacing.
         edge=inner.difference(inner.buffer(-.21,join_style=2))
