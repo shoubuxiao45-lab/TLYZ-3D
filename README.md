@@ -6,7 +6,7 @@
 
 ![铜陵市第一中学学院路本部三维渲染](TLYZ-3D/review/fureng/辅礽图书馆_4K.jpg)
 
-**v1.1.0**　[单文件离线漫游](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [图书馆单体及前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/fureng.glb) · [建模依据与近景](TLYZ-3D/review/fureng/README.md)
+**v1.1.0**　[单文件离线漫游](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html) · [图书馆单体及前场 GLB](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb) · [建模依据与近景](TLYZ-3D/review/fureng/README.md)
 
 图书馆以中国经济学家董辅礽命名，馆名作“辅礽图书馆”，[正立面题字](https://www.tlyz.net/article?id=6689)同此。两部 4K 短片保留补模前的画面，新增图书馆可在三维校园或单体模型中查看。
 
