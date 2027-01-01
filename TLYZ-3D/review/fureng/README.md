@@ -1,6 +1,6 @@
 # 铜陵一中 · 辅礽图书馆复核
 
-[馆前漫游（下载离线版）](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)　[单体及前场](https://github.com/shoubuxiao45-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb)　[总平面核对](../01_plan.png)　[浏览器测试](checks.json)
+[馆前漫游（下载离线版）](https://github.com/mingqian-lab/TLYZ-3D/releases/download/v1.1.0/Tongling.html)　[单体及前场](https://github.com/mingqian-lab/TLYZ-3D/releases/download/v1.1.0/furen.glb)　[总平面核对](../01_plan.png)　[浏览器测试](checks.json)
 
 ![馆前实渲](辅礽图书馆_4K.jpg)
 
